@@ -1,0 +1,66 @@
+																高并发优化
+
+
+1.单机并发优化：	读业务：优化代码和SQL		添加缓存
+
+				写业务：1.优化代码及SQL		
+					     2.变同步写为异步写：
+						优点：无需等待复杂业务处理，大大减少响应时间		利用MQ暂存消息，起到流量削峰整形作用	降低写数据库频率，减轻数据库并发压力
+						缺点：依赖于MQ的可靠性		降低了些频率，但是没有减少数据库写次数								适合复杂业务
+					     3.合并写请求：先将数据缓存到Redis，然后定期将缓存中的数据批量写入数据库
+						优点：写缓存速度快，响应时间大大减少		降低数据库的写频率和写次数，大大减轻数据库压力
+						缺点：实现相对复杂			依赖Redis可靠性		不支持事务和复杂业务							适合简单点业务
+
+2.DelayQueue延时队列：Delayed类型必须具备两个方法：		getDelay()：获取延迟任务的剩余延迟时间			compareTo(T t)：比较两个延迟任务的延迟时间，判断执行顺序
+
+3.BitMap(redis)：	与1做与运算：就是获取最后一位是否存在，最后一位值为1则存在，否则不存在
+				设置bitMap方法为：redisTemplate.opsForValue().setBit(key, offset, true)
+				根据获取key方法为：redisTemplate.opsForValue().bitField(key, BitFieldSubCommands.create().get(BitFieldSubCommands.BitFieldType.unsigned(offset)).valueAt(0));
+
+4.计算连续签到天数：	1.获取本月从第一天开始，到今天为止的所有签到记录
+				2.定义一个计数器
+				3.循环，与1做与运算，得到最后一个bit，判断是否为0，为0则终止，为1则计数器+1
+				4.计数器加1
+				5.把数字右移一位，最后一位被舍弃，倒数第二位成最后一位
+
+5.ZSET查询方法：opsForZSet.score(分数对应的键)：获取对应分数		opsForZSet.reverseRank(分数对应的键)：获取对应倒序排名
+
+6.MP动态表名的插件：通过线程ThreadLocal方式设置要传递的信息，通过MP插件拦截器TableNameHandler，拦截(需要配置类：DynamicTableNameInnerInterceptor	返回时需要带上Map)
+
+7.删除Redis的Bigkey：UNLINK命令删除
+
+8.多实例情况下，对多条数据进行分片写进数据库：数据分片：有几个实例就跨度几页		第几个分片就从第几页开始		
+		int index = XxlJobHelper.getShardIndex();			//开始页数 = index + 1
+        	int total = XxlJobHelper.getShardTotal();			//翻页数 = +=total
+
+9.按位加权的签名算法：
+			1.将自增id（32位）每4位分为一组，共8组，都转为10进制
+			2.每一组给不同权重
+			3.把每一组数加权求和，得到的结果就是签名
+
+10.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

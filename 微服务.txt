@@ -1,0 +1,655 @@
+													MybatisPlus
+
+
+1.使用方法：1.引入依赖		2.继承BaseMapper<操作的实体类>
+
+		⭐约定：操作的实体类名的驼峰命名转下划线作为表名		id的字段为主键		变量名驼峰转下划线作为表的字段名
+
+		常用注解：@TableName：	指定表名	@TableId：指定表的主键字段(type=AUTO自增，INPUT自定义，ASSIGN\_ID雪花算法)	@TableField：字段表中普通字段(exist=F标记不存在)
+
+2.⭐指定字段的查询和修改:	Wrapper的子类AbstractWrapper提供了where中包含的所有条件构造方法
+
+				QueryWrapper在AbstractWrapper的基础上拓展了一个select方法，允许指定查询字段
+
+				UpdateWrapper在AbstractWrapper的基础上拓展了一个set方法，允许指定SQL中的SET部分
+
+				Lambda：避免硬编码，实体类::getset方法
+
+3.⭐自定义SQL：可以利用Wrapper生成查询条件，再结合Mapper.xml编写自定义SQL	自定义Mapper层方法时必须给Wrapper条件形参加上@Param("ew")
+
+			最后在xml里用${ew.customSqlSegment}
+
+		若依的数据权限就是基于这个ms的自定义SQL
+
+4.⭐Service接口及默认实现：通用接口为IService，默认实现为ServiceImpl
+
+	save：新增		remove：删除			update：更新		get：查询单个结果		list：查询集合结果				count：计数			page：分页查询
+
+	使用方法：service接口继承IService<User>		impl先实现service在继承ServiceImpl<UserMapper, User>
+
+
+5.⭐依赖注入：大部分情况使用@RequiredArgsConstructor注解加final常量注入			@Autowired注解少使用
+
+
+6.Service层的：lambdaQuery().like(name != null, User::getUsername, name)	方法来实现复杂的条件查询		结尾方法有 list one page count 等等
+
+
+7.⭐开启批处理合并SQL语句：在jdbc的url地址后拼接：\&rewriteBatchedStatements=true
+
+因为默认的mp批量新增是预编译的处理，比合并sql处理要慢点
+
+
+8.MP的代码生成器：一键搭建各种类
+
+9.⭐MP的静态方法Db：和Service方法很像但是因为都是静态方法，所以不需要调用接口，但是需要多传递一个参数(字节码对象)				用来解决循环依赖的		或者@Lazy注解
+
+10.逻辑删除：新增字段，模拟删除效果	 	  在配置文件中修改：   logic-delete-field-name: 逻辑删除字段名
+
+												logic-delete-value: 1		删除值
+
+     												logic-not-delete-value: 0	未删除值
+
+11.⭐枚举处理器：使用枚举区分状态时，可以用枚举接收参数，但是与数据库交互时，因为是枚举无法交互，所以可以使用枚举处理器来转换
+
+	使用：配置文件导入  configuration:			default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler		开启转换
+
+		@EnumValue注解来标记枚举属性上			⭐@JsonValue：加在哪个属性上返回值就是哪个
+
+12.JSON处理器：可以往数据库存对象取对象，自动转换				JacksonTypeHandler					但是前提数据库字段类型为JSON
+
+	使用：	1.创建要存入JSON对象内容的实体类
+
+			2.在与数据库进行交互的对象的自定义对象字段上使用：@TableField(typeHandler = JacksonTypeHandler.class)
+
+			3.在交互对象类上的@TableName(autoResultMap = true)添加属性
+
+
+13.⭐分页插件：配置配置类：			@Bean
+
+   							public MybatisPlusInterceptor mybatisPlusInterceptor() {
+
+       							MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+
+       							// 添加分页插件（指定数据库类型 mysql）
+
+       							PaginationInnerInterceptor paginationInterceptor = new PaginationInnerInterceptor(DbType.MYSQL);
+
+       							// 防止全表更新与删除（可选）
+
+       							paginationInterceptor.setOverflow(true);
+
+       							interceptor.addInnerInterceptor(paginationInterceptor);
+
+       							return interceptor;
+
+		使用：page方法		需要一个page对象：page.of(条数，总数)		排序条件：page.addOrder(new OrderItem(条件字段,true/false))
+
+
+
+													注册中心
+
+
+
+14.远程调用：spring提供了RestTemplate工具，可以方便实现http请求的发送						最终获得的是http响应
+
+使用：	1.配置类注入到spring容器 public RestTemplate restTemplate () {return new restTemplate}
+
+		2.这个对象里面有个方法exchange( url , method , @Nullable requestEntity , responseType , uriVariables(请求参数Map<>) )
+
+⭐弊端：固定了url地址，以后多台服务器ip端口会变不会调式
+
+
+15.⭐注册中心原理： 服务提供者：提供接口供其它微服务访问(与中心有心跳续约)		 服务消费者：调用其它微服务提供的接口(负载均衡)		而注册中心就类似家政中心，是中介
+
+
+16.⭐Nacos注册中心：前提需要把Nacos部署到服务主机上
+
+	服务注册：引入依赖		配置文件中配置Nacos地址
+
+	服务发现：前两步和服务注册一样，然后需要用到一个工具，DiscoveryClient，SpringCloud已经帮我们自动装配，我们可以直接注入使用
+
+			discoverClient.getInstances(服务名称)获取实例列表		instances.get(RandomUtil.randomInt(instances.size()))实现随机的负载均衡
+
+			⭐serviceInstance.getUri()拼接到restTemplate.exchange() 的端口地址里，解决了固定端口的问题
+
+
+17.⭐OpenFegin：基于SpringMVC常用注解，更加简单实现http请求的发送
+
+使用：	需要调用其他服务的模块引入依赖(Open和LoadBalancer负载均衡)
+
+		使用@EnableFeignClients开启OpenFegin功能
+
+		编写FeginClient接口类	类上：@FeignClient("服务名称")		方法上：@GetMapping("/路径")
+
+		使用FeginClient，实现远程调用
+
+
+优化：	通常会使用带有连接池的客户端来代替默认的HttpURLConnection(发送请求的)
+
+		引入其他的发送请求的依赖(比如okHttp，然后还得在配置文件里配置相关信息)
+
+
+拆分优化：每次要调用其他服务都得单独引入dto等，所以可以把client功能单独拆分一个模块，把需要的dto依赖等单独拿出来，其他模块需要时引入就行(记得改@EnableFeignClients扫描范围)
+
+
+日志：只会在FeignClient所在包的日志级别为DEBUG时，才会输出日志。而且其日志级别有4级:NONE(默认)无		BASIC	HEADERS		FULL
+
+	改日志级别：定义一个类型为Logger.Level的Bean不使用配置类注解！		public class DefaultFeignConfig {	@Bean	public Logger.Level feignLogLevel(){
+
+		局部配置：@FeignClient(value = "item-service", configuration = DefaultFeignConfig.class)
+
+		全局配置：@EnableFeignClients(defaultConfiguration = DefaultFeignConfig.class)
+
+
+
+													网关(SpringCloudGateway)
+
+
+
+18.网关：网关就是网络的关口。数据在网络间传输，从一个网络传输到另一网络时就需要经过网关来做数据的路由和转发以及数据安全的校验。
+
+19\.⭐SpringCloudGateway：使用：创建新项目gateway			在项目下导入spring-cloud-starter-gateway依赖			在模块下创建新的启动类		新建一个配置文件
+
+	内容：
+
+server:
+ 	port: 8080					//端口设置
+		spring:
+ 			     application:
+   				   name: gateway			//项目名称
+ 			      cloud:
+   				    nacos:
+     					server-addr: 192.168.100.129:8848		//nacos注册中心地址
+		      gateway:
+     				    routes:
+         			      -	id: user-service					//id
+           				uri: lb://user-service				//设置负载均衡和要设置的服务名称
+           				predicates:					//路由断言
+             				     Path=/user/\*\*,.....				//访问地址
+			     	filters:						//路由过滤条件		在routes: 的同级default-filters: 下配置路由条件就可以全局配置-
+				     -
+
+20\.⭐网关里实现登录校验功能：网关校验通过后，可以把 userId、token、角色 放到请求头里向下传递
+
+	自定义过滤器：
+
+	GatewayFilter：路由过滤器，作用范围比较灵活(在配置文件中定义)
+
+		GatewayFilter不是直接实现GatewayFilter，而是实现AbstractGatewayFilterFactory
+
+		类的名称一定要以GatewayFilterFactory为后缀	前缀是在配置文件的过滤器名称	default-filters:			PrintAny	(支持配置属性)
+
+		在内部自定义类配置属性，然后还得在重新一个方法，把成员变量名称返回，在重写一个方法返回这个自定义类的字节码文件
+
+	⭐GlobalFilter：全局过滤器
+
+		定义类实现过滤器接口和Ordered接口，并重写方法，ordered的重写方法用来排序
+
+
+21.网关传递用户信息：将用户信息以请求头的方式传递到下游微服务。然后微服务可以从请求头中获取登录用户信息。		//给请求头设置exchange.mutate().request(...)
+
+			因此我们可以利用SpringMVC的拦截器来实现登录用户信息获取，并存入ThreadLocal			//拦截器要能拦截全部服务，所以最好放在公共区域
+
+			记得设置Mvc配置类，而且还得改扫包范围，还得在META-INF中把这个配置类加入才能生效
+
+
+
+22.微服务传递信息到微服务：	⭐要搞明白为什么微服务到微服务没有成功调用ThreadLocal，从ThreadLocal获取的前提是获取到了token，只有网关调用微服务才能传递token，才能获取信息，微服务调用						微服务的请求头上并没有带上token，所以没办法获取信息
+
+
+
+⭐解决：OpenFeign提供了一个拦截接口RequestInterceptor，所有由OpenFeign发起的请求都会先调用拦截器处理请求		这样就可以为请求头上添加信息
+
+
+
+												配置管理
+
+
+
+23.配置管理：	通过Nacos控制台来把配置文件的重复信息都抽取出来
+
+		拉取共享配置：引入：spring-cloud-starter-alibaba-nacos-config				spring-cloud-starter-bootstrap		依赖
+
+		新建：bootstrap.yaml配置文件		把nacos配置和项目名称配置放入
+
+
+24.热配置更新：需要在配置文件(被抽取出来的bootstrap)设置	\[服务名]-\[spring.active.profile(可以省略)].\[后缀名(例如yaml)]
+
+
+25\.⭐动态路由：	需要完成的事：1.监听Nacos配置变更的信息		2.当配置变更时，将最新路由信息更新网关路由表
+
+			可以给网关模块也配置配置管理			在网关模块下编写监听器并且还需要读取配置						@PostConstruct：在Bean初始化之前完成并依赖注入后自动执行
+
+
+
+												Sentinel
+
+
+
+26.服务保护方式：请求限流(电阻)				线程隔离(小黑屋)			服务熔断(跳闸)
+
+
+27\.⭐运行这个jar包进入网页控制台使用：cmd 运行指令	账户密码都是sentinel				并且把这个依赖导入要服务项目中		并设置配置文件sentinel	... 端口号
+
+
+28.簇点链路：请求从进入服务到完成，经过的所有被 Sentinel 监控的资源（接口 / 方法）组成的调用链，就是簇点链路
+
+
+29.注：	我们的SpringMVC接口是按照Restful风格设计，因此购物车的查询、删除、修改等接口全部都是/\*路径
+
+	默认情况下Sentinel会把路径作为簇点资源的名称，无法区分路径相同但请求方式不同的接口，查询、删除、修改等都被识别为一个簇点资源
+
+	⭐所以可以把请求方式 + 请求路径作为簇点资源名			在配置文件中设置：http-method-specify: true
+
+
+30\.⭐请求限流：通过簇点链路的流控，QPS是每秒钟请求的数量	单机阈值就是每秒钟并发的数量	通过这两个控制每次的流量限制
+
+
+31\.⭐线程隔离：通过簇点链路的流控，并发线程数和单机阈值控制每次的最大线程数
+
+
+32\.⭐Fallback：把FeginClient作为Sentinel资源(配置文件)		使用FallbackFactory
+
+	使用：	自定义类，实现FallbackFactory接口	编写业务
+
+			把刚刚自定义类注册为Bean
+
+			在FeginClient接口(微服务调用方法)中的@FeginClient注解中(添加属性：fallbackFactory = 自定义类的字节码)
+
+
+33\.⭐服务熔断：通过簇点链路的熔断
+
+
+
+												分布式事务		Seata
+
+
+34.Seata的事务管理中有三个重要的角色：
+
+TC (Transaction Coordinator) 事务协调者：维护全局和分支事务的状态，协调全局事务提交或回滚。
+
+TM (Transaction Manager) 事务管理器：定义全局事务的范围、开始全局事务、提交或回滚全局事务。
+
+RM (Resource Manager) 资源管理器：管理分支事务，与TC交谈以注册分支事务和报告分支事务的状态，并驱动分支事务提交或回滚。
+
+
+35\.	第一步：部署TC服务(微服务)：创建数据库表(四张)		准备配置文件				部署Docker(确保全部容器都在同一网络)		可以通过端口访问seata控制台
+
+第二步：微服务集成seata：引入依赖		改造配置		添加数据库表
+
+
+36.XA模式：	优点：事务的强一致性，满足ACID原则									常用数据库都支持，实现简单，并且没有代码侵入
+
+		缺点：因为一阶段需要锁定数据库资源，等待二阶段结束才释放，性能较差			依赖关系型数据库实现事务
+
+		使用：	在配置文件中：seata:			data-source-proxy-mode: XA
+
+				使用@GlobalTransactional标记分布式事务的入口方法
+
+
+37\.⭐AT模式：	XA模式一阶段不提交事务，锁定资源；AT模式一阶段直接提交，不锁定资源。
+
+		XA模式依赖数据库机制实现回滚；AT模式利用数据快照实现数据回滚。
+
+		XA模式强一致；AT模式最终一致
+
+	使用：为每个项目添加undo-log表	更改AT配置，使用注解
+
+
+													RabbitMQ
+
+
+
+
+38.异步调用的优势包括：耦合度更低		性能更好		业务拓展性强		故障隔离，避免级联失败
+
+
+39.Spring AMQP：使用：引入依赖		配置文件
+
+			⭐发送消息：可以使用RabbitTemplate工具类注入使用				使用convertAndSend(队列名，消息)方法
+
+			⭐接收消息：AMQP提供消息监听，通过注解@RabbitListener(队列名)方法上
+
+			默认情况下消息是轮询发送给消费者的，所以会出现一个快先完成，一个慢后完成		可以在配置文件里修改preFetch值为1
+
+
+	消息发送流程：发送者---交换机---多个队列---多个消费者
+
+
+40.Fanout交换机：广播模式：消息路由会传到每个绑定的queue			⭐注：发送消息不是队列名而是交换机名并且还是三个参数的convertAndSend方法	中间参数是路由键	可以为空
+
+
+41.Direct交换机：定向路由：根据收到消息规则到指定的Queue
+
+	⭐规则：	1.队列与交换机的绑定，要指定一个RoutingKey（路由key）
+
+			2.消息的发送方在 向 Exchange发送消息时，也必须指定消息的 RoutingKey
+
+			3.Exchange不再把消息交给每一个绑定的队列，而是根据消息的Routing Key进行判断，只有队列的Routingkey与消息的 Routing key完全一致，才会接收到消息
+
+
+42.Topic：通配符订阅，与Direct类似，只不过RoutingKey可以使用通配符		#：代之0或多个单词		*：代之一个单词
+
+
+43.⭐声明队列和交换机：SpringAMQP提供了Queue(声明队列，用QueueBuilder构建)，Exchange(声明交换机，用ExchangeBuilder构建)，Binding(绑定关系，用BindingBuilder构建)	       配置类里生成。
+
+	基于注解生成：@RabbitListener(bindings = @QueueBinding
+
+			(value = @Queue(name = "topic.queue1"),
+
+			exchange = @Exchange(name = "hmall.topic", type = ExchangeTypes.TOPIC),
+
+			key = "china.#"))
+
+
+44.⭐消息转换器：	最好不用使用默认序列化，可以使用JSON方式来做序列化和反序列化：在发送服务和接收服务引入依赖：jackson-dataformat-xml
+
+		然后在两个服务的启动类中添加一个Bean即可：MessageConverter messageConverter()		要得被扫到
+
+
+45.⭐使用异步请求后没办法再使用ThreadLocal方法，因为不是调用OpenFegin。所以可以使用convertAndSend(交换机名称，路由键，消息，new MessagePostProcessor(为请求头添加信息))
+
+	这样解决ThreadLocal获取用户信息			接收服务再接收方法的形参上添加@Header("user-info") Long userId		这样就可以接收到，然后再使用ThreadLocal存入
+
+
+															MQ高级
+
+
+
+46.发送者重连：有时候用于网络波动，会出现连接MQ失败的情况，通过(发送服务)配置可以开启连接失败后的重连机制					(阻塞式)
+
+
+47.⭐发生者确认：开启确认机制的情况下，当生产者发送消息给MQ后，MQ会根据消息处理的情况返回不同的回执。
+
+		(发送服务)开启配置	模式：none：关闭confirm机制		simple：同步阻塞等待MQ的回执信息		correlated：MQ异步回调方式返回回执信息	一般用这个
+
+		首先定义ReturnCallback		rabbitTemplate.setReturnsCallback(new RabbitTemplate.ReturnsCallback()		配置
+
+		然后：发送消息步骤：创建CorrelationData		给Future添加ConfirmCallback
+
+
+48.数据持久化：为了提升性能，默认情况下MQ的数据都是在内存存储的临时数据，重启后就会消失。为了保证数据的可靠性，必须配置数据持久化，包括：
+
+		1.交换机持久化		2.队列持久化		3.消息持久化
+
+		交换机Durability参数：Durable就是持久化			消息的持久化是要配置一个properties
+
+49.Lazy Queue：在添加队列的时候，添加x-queue-mod=lazy参数即可设置队列为Lazy模式
+
+50.消费者确认机制：SpringAMQP帮我们实现了消息确认，通过配置文件设置ACK处理方式：none：不处理			manual：手动模式		auto：自动模式		      接收配置acknowledge-mode
+
+51.⭐失败重试机制：在消费者出现异常时利用本地重试，而不是无限制的requeue到mq队列			修改配置实现和生产者重试差不多
+
+				失败处理策略：3个不同实现：	RejectAndDontRequeueRecoverer：重试耗尽后，直接reject，丢弃消息。默认就是这种方式 
+										ImmediateRequeueMessageRecoverer：重试耗尽后，返回nack，消息重新入队 
+					死信队列				RepublishMessageRecoverer：重试耗尽后，将失败消息投递到指定的交换机 		配置类实现	MessageRecoverer		记得提前创建交换机..
+
+52.⭐业务幂等性：是指同一个业务，执行一次或多次对业务状态的影响是一致的			我们要尽可能避免业务被重复执行
+	解决方法：	1.唯一消息ID：消息生成唯一的id，与消息一起投递给消费者	Jackson的消息转换器		jjmc.setCreateMessageIds(true)		//配置自动创建消息id
+			2.业务判断：执行业务前时判断有没有被处理过
+			3.兜底方案：利用定时任务定期查询，例如每隔20秒就查询一次，并判断支付状态。如果发现订单已经支付，则立刻更新订单状态为已支付即可
+			4.兜底方案：延迟消息
+
+53.死信交换机：	
+	死信：	消费者使用basic.reject或 basic.nack声明消费失败，并且消息的requeue参数设置为false
+			消息是一个过期消息，超时无人消费
+			要投递的队列消息满了，无法投递
+
+	死信交换机：死信队列通过dead-letter-exchange属性指定了一个交换机，那么队列中的死信就会投递到这个交换机中，而这个交换机就称为死信交换机	通过MessagePostProcessor实现延迟消息
+
+54.⭐延迟消息插件：安装插件到服务器后，只要再声明交换机时添加属性，delayed= "true"			在发送消息时依旧使用MessagePostProcessor添加信息头(setDelay())设置时间
+
+
+
+															Elasticsearch
+
+
+
+55.倒排索引：创建倒排索引是对正向索引的一种特殊处理和应用：	将每一个文档的数据利用分词算法根据语义拆分，得到一个个词条，
+												创建表，每行数据包括词条、词条所在文档id、位置等信息，因为词条唯一性，可以给词条创建正向索引
+
+56.通过分词查找，需要中文分词器：IK分词器插件加载到服务器(模式：ik_smart，ik_max_word)			IK的配置文件里可以自己设置词典方便分词					还有kibana搭配使用
+
+57.与Mysql关系：索引(库)：相当于mysql的架构		文档：相当于行		字段：相当于列		映射：相当于字段类型的约束
+
+58.映射(Mapping)属性：(type)字段数据类型：	
+					字符串：text(可分词的文本)，keyword(精确词：国家，品牌名等)
+					数值：long，integer，short，byte，double，float
+					布尔：boolean
+					日期：date
+					对象：object
+				    index：是否创建索引，默认为ture
+				    analyzer：使用分词器
+				    properties：该字段的子字段
+						
+59.⭐创建索引库和映射：PUT /索引库名称				无法修改索引库字段，只能新增字段		添加字段：PUT /索引库名/_mapping
+
+60.	新增文档：POST /索引库名/_doc/文档id			
+    ⭐修改文档：1.全量修改：先根据指定的id删除文档，然后新增一个相同id的文档		PUT /{索引库名}/_doc/文档id	如果根据id删除时，id不存在，第二步的新增也会执行，变成新增
+			2.局部修改：POST /{索引库名}/_update/文档id		"doc": { "字段名": "新的值", }
+
+61.批量操作：POST /_bulk
+{ "index" : { "_index" : "test", "_id" : "1" } }			代表新增操作
+{ "field1" : "value1" }							新增的文档内容
+{ "delete" : { "_index" : "test", "_id" : "2" } }			删除操作
+{ "create" : { "_index" : "test", "_id" : "3" } }			当文档不存在时才会创建新文档
+{ "field1" : "value3" }							
+{ "update" : {"_id" : "1", "_index" : "test"} }			更新操作
+{ "doc" : {"field2" : "value2"} }					新的文档字段
+
+
+															JavaRestClient
+
+
+62.初始化RestClient：	引入es的RestHighLevelClient依赖：elasticsearch-rest-high-level-client
+					需要覆盖默认的ES版本：	<properties><elasticsearch.version>7.12.1</elasticsearch.version></properties>
+					初始化RestHighLevelClient：RestHighLevelClient client = new RestHighLevelClient(RestClient.builder(HttpHost.create("http://192.168.100.129:9200")));
+
+63.⭐创建索引:	1.创建Request对象。因为是创建索引库的操作，因此Request是CreateIndexRequest。
+			2.添加请求参数其实就是Json格式的Mapping映射参数。因为json字符串很长，这里是定义了静态字符串常量MAPPING_TEMPLATE，让代码看起来更加优雅。
+			3.发送请求client.indices()方法的返回值是IndicesClient类型，封装了所有与索引库操作有关的方法。例如创建索引、删除索引、判断索引是否存在等
+
+64.⭐创建文档:	创建所需要的po与文档字段对应		后面步骤和创建索引差不多(方法为indexRequest，多需要了id参数)			添加参数是JSON格式得转换			发送请求不需要indices
+
+65.⭐修改文档：全局修改：与新增方法完全一致，前提是有这个文档的前提
+			局部修改：不同的地方在接收参数的方法不是source而是doc()里面是json格式更新字段
+
+66.⭐批处理：创建Request，但这次用的是BulkRequest		准备请求参数add		 发送请求，这次要用到client.bulk()方法		注：批量插入的话最好用死循环分页
+
+67.叶子查询：	GET /{索引库名}/_search 	
+
+			1.全文检索查询：利用分词器对用户输入搜索条件先分词，得到词条，然后再利用倒排索引搜索词条
+			{ "query": { "match": { "字段名": "搜索条件" } } }				{ "query": { "multi_match": { "query": "搜索条件"，"fields": [ "字段名","..." ] } } }
+
+			2.精确查询：不对用户输入搜索条件分词，根据字段内容精确值匹配。但只能查找keyword、数值、日期、boolean类型的字段
+			{ "query": { "term": { "字段名": { "value": "搜索条件" } } } }		  { "query": { "range": { "字段名": { "gte": {最小值}, "lte": {最大值} } } } }
+
+			3.地理坐标查询：用于搜索地理位置，搜索方式很多，例如：   geo_bounding_box：按矩形搜索	   geo_distance：按点和半径搜索			
+
+68.⭐复合查询：bool查询：就是利用逻辑运算来组合一个或多个查询子句的组合，逻辑运算有：must：类似与		should：类似或		must_not：类似非		filter：必须匹配，不参与算分
+			{ "query": { "bool": { 
+					"must": [ {"match": {"name": "手机"}} ], 
+					"should": [ {"term": {"brand": { "value": "vivo" }}}, {"term": {"brand": { "value": "小米" }}} ], 
+					"must_not": [ {"range": {"price": {"gte": 2500}}} ], 
+					"filter": [ {"range": {"price": {"lte": 1000}}} ] } } }
+
+69.排序和分页：	排序：与query同级的字段	"sort": [{ 字段: "desc" }]
+			分页：与query同级的字段   "from": 从第几个文档开始		"size": 一页的条数		只适用于前一百页查询，到后面数据量大会出问题
+
+70.⭐深度分页：	search after：分块查询：分页时需要排序，从上一次的排序值开始，查询下一页数据			（下拉滑轮，加载数据）
+				scroll：原理将排序后的文档id形成快照，保存下来，基于快照做分页。官方已经不推荐使用。	（后台一口气导出数据）
+
+71.高亮显示："hignlight" 与query同级 "highlight": { "fields": { "高亮字段名称": { "pre_tags": "<em>(要高亮的标签:前端定义)", "post_tags": "</em>" } } }		默认加的就是em
+
+72.数据聚合：只能是不分词的字段做聚合						类似MySQL的gory by
+
+73.⭐DSL聚合：也是查询的一种:	"size": 0, 				//设置size为0，结果就不包含文档数据，只有聚合结果
+  						"aggs": {				//定义聚合
+    						    "category_agg": {		//给聚合取名字
+      							"terms": {			//聚合的类型
+        						    "field": "category",	//参与聚合的字段
+        						    "size": 20		//聚合结果数
+				
+						聚合函数：在聚合内部再使用一个聚合：聚合类型：stat聚合(同时获取min、max、avg)	min		max		avg			//记得size(0)
+
+
+																Redis面试
+
+
+74.主从建立：需要创建多个redis端口才能建立主从，replicaof <masterip> <masterport>	永久生效：在redis.conf文件中来建立		主节点能读写，而从结点只能读
+
+75.⭐数据同步原理：	全量同步：主从第一次建立连接时，会执行全量同步，将master节点的所有数据都拷贝给slave节点
+					replid，是数据集的标记，replid一致则是同一数据集。每个master都有唯一的replid，slave则会继承master节点的replid
+
+				增量同步：就是只更新slave与master存在差异的部分数据
+					offset：偏移量，随着记录在repl_baklog中的数据增多而逐渐增大。slave完成同步时也会记录当前同步的offset。
+					如果slave的offset小于master的offset，说明slave数据落后于master，需要更新。
+					repl_backlog：第一次建立关系之后的所有写操作命令，通过偏移量来判断，丢失的数据
+
+				repl_baklog原理：这个文件是一个固定大小的数组，只不过数组是环形，也就是说角标到达数组末尾后，会再次从0开始读写，这样数组头部的数据就会被覆盖
+					repl_baklog大小有上限，写满后会覆盖最早的数据。如果slave断开时间过久，导致尚未备份的数据被覆盖，则无法基于repl_baklog做增量同步，只能再次全量同步
+
+76.主从同步优化：	- 在master中配置repl-diskless-sync  yes启用无磁盘复制，避免全量同步时的磁盘IO，也就是通过网络传输数据
+				- Redis单节点上的内存占用不要太大，减少RDB导致的过多磁盘IO		一般是8G
+				- 适当提高repl_baklog的大小，发现slave宕机时尽快实现故障恢复，尽可能避免全量同步
+				- 限制一个master上的slave节点数量，如果实在是太多slave，则可以采用主-从-从链式结构，减少master压力
+
+77.哨兵的作用：	- 状态监控：Sentinel 会不断检查您的master和slave是否按预期工作											对结点发送ping命令
+			- 故障恢复（failover）：如果master故障，Sentinel会将一个slave提升为master。当故障实例恢复后会成为slave				对结点发送建立主从命令
+			- 状态通知：Sentinel充当Redis客户端的服务发现来源，当集群发生failover时，会将最新集群信息推送给Redis的客户端
+
+78.哨兵的状态监控：	主观下线：如果某sentinel节点发现某Redis节点未在规定时间响应，则认为该节点主观下线。
+				客观下线：若超过指定数量（通过quorum设置）的sentinel都认为该节点主观下线，则该节点客观下线。quorum值最好超过Sentinel节点数量的一半，Sentinel节点数量至少3台。
+
+79.分片集群：	集群中有多个主从集群，每个主从保存不同分片数据 ，解决海量数据存储问题
+			master之间通过ping监测彼此健康状态 ，类似哨兵作用
+			客户端请求可以访问集群任意节点，最终都会被转发到数据所在节点
+			
+	分片集群配置：必须开启分片集群模式，要在配置文件中添加：port 7000		cluster-enabled yes		cluster-config-file nodes.conf		cluster-node-timeout 5000	appendonly yes
+
+80.⭐散列插槽：数据要分片存储到不同的Redis节点，肯定需要有分片的依据，这样下次查询的时候才能知道去哪个节点查询。而Redis则是利用散列插槽（hash slot）的方式实现数据分片
+			在Redis集群中，共有16384个hash slots，集群中的每一个master节点都会分配一定数量的hash slots。具体的分配在集群创建时就已经指定了
+			当我们读写数据时，Redis基于CRC16 算法对key做hash运算，得到的结果与16384取余，就计算出了这个key的slot值。然后到slot所在的Redis节点执行读写操作
+			- 当key中包含{}时，根据{}之间的字符串计算hash slot		
+			- 当key中不包含{}时，则根据整个key字符串计算hash slot	set {user}:age 21	set {user}:name jack	这样两个都在一个结点下
+	
+81.RedisObject：不管是任何一种数据类型，最终都会封装为RedisObject格式，它是一种结构体，C语言中的一种结构，可以理解为Java中的类
+
+82.SkipList：	是链表，但与传统链表相比有几点差异：1.元素按照升序排列存储				2.节点可能包含多个指针，指针跨度不同。
+			SkipList则不同，它内部包含跨度不同的多级指针，可以让我们跳跃查找链表中间的元素，效率非常高。
+
+83.SortedSet：	结构特点：1.每组数据包含score和member	2.member唯一		3.可根据score排序		和map有点像		ZSET过期策略
+			底层结构：底层有哈希表和跳表	
+
+84.过期策略：Redis的过期KEY删除策略有两种：					RedisKey的TTL记录方式：RedisDB(里面有两张表)中通过一个哈希表记录每个Key的到期时间
+			1.惰性删除：用时查，删		
+			2.周期删除：1.SLOW模式：默认每秒十次，时长不超过25ms，受server.hz影响		2.FAST模式：频率不固定，跟随内部IO事件循环执行，两次任务之间间隔不超过2ms，执行时长不过1ms
+
+85.淘汰策略：Redis支持8种不同的内存淘汰策略
+			- noeviction： 不淘汰任何key，但是内存满时不允许写入新数据，默认就是这种策略。	
+			- volatile-ttl： 对设置了TTL的key，比较key的剩余TTL值，TTL越小越先被淘汰
+			- allkeys-random：对全体key ，随机进行淘汰。也就是直接从db->dict中随机挑选
+			- volatile-random：对设置了TTL的key ，随机进行淘汰。也就是从db->expires中随机挑选。
+			- allkeys-lru： 对全体key，基于LRU算法进行淘汰
+			- volatile-lru： 对设置了TTL的key，基于LRU算法进行淘汰		最近时间未使用
+			- allkeys-lfu： 对全体key，基于LFU算法进行淘汰
+			- volatile-lfu： 对设置了TTL的key，基于LFI算法进行淘汰		最少频率使用	一般用这个好
+
+86.⭐缓存一致性：	1.Cache Aside：由缓存调用者自己维护数据库与缓存的一致性。即：
+				查询时：命中则直接返回，未命中则查询数据库并写入缓存	
+				更新时：更新数据库并删除缓存，查询时自然会更新缓存
+
+				2.Read/Write Through：数据库自己维护一份缓存，底层实现对调用者透明。底层实现：
+  				查询时：命中则直接返回，未命中则查询数据库并写入缓存
+  				更新时：判断缓存是否存在，不存在直接更新数据库。存在则更新缓存，同步更新数据库
+
+				3.Write Behind Cahing：读写操作都直接操作缓存，由线程异步的将缓存数据同步到数据库
+
+				缓存一致性策略的最佳实践方案: 	1.低一致性需求：使用Redis的key过期清理方案 
+										2.高一致性需求：主动更新，并以超时剔除作为兜底方案 
+											读操作：缓存命中则直接返回 缓存未命中则查询数据库，并写入缓存，设定超时时间 
+											写操作：先写数据库，然后再删除缓存 要确保数据库与缓存操作的原子性
+
+87.⭐缓存穿透：指客户端请求的数据在数据库中不存在，从而导致请求穿透缓存，直接打到数据库的问题
+		解决方案：缓存空对象：数据库未查到就缓存null并设置TTL
+				布隆过滤器：在进行redis前判断数据库是否存在来过滤			(有概率有误判)
+
+88.⭐缓存雪崩：指同一时间大量的缓存key失效或redis宕机，导致大量请求到数据库，带来巨大压力
+		解决方案：给不同的key的TTL添加随机值
+				利用Redis集群提高服务的可用性
+				给缓存业务添加降级限流策略
+				给业务添加多级缓存
+
+89.⭐缓存击穿：缓存击穿问题也叫热点Key问题，就是一个被高并发访问并且缓存重建业务较复杂的key突然失效了，无数的请求访问会在瞬间给数据库带来巨大的冲击
+		解决方案：互斥锁：给重建缓存逻辑加锁，避免多线程同时指向
+				逻辑过期：热点key不要设置过期时间，在活动结束后手动删除
+
+
+														微服务面试
+
+
+90.CAP定理：- Consistency（一致性）		- Availability（可用性）		- Partition tolerance （分区容错性）
+
+91.BASE理论：	- Basically Available （基本可用）：分布式系统在出现故障时，允许损失部分可用性，即保证核心可用。
+			- Soft State（软状态）：在一定时间内，允许出现中间状态，比如临时的不一致状态。
+			- Eventually Consistent（最终一致性）：虽然无法保证强一致性，但是在软状态结束后，最终达到数据一致。
+
+			AP思想：各个子事务分别执行和提交，无需锁定数据。允许出现结果不一致，然后采用弥补措施恢复，实现最终一致即可。例如AT模式就是如此
+			CP思想：各个子事务执行后不要提交，而是等待彼此结果，然后同时提交或回滚。在这个过程中锁定资源，不允许其它人访问，数据处于不可用状态，但能保证一致性。例如XA模式
+
+92.AT 模式脏写：AT 一阶段提交后、全局事务结束前，存在「无数据库锁保护的空窗期」，第三方事务可修改数据；原事务回滚时只对比镜像，不感知新修改，直接覆盖 → 脏写。
+		官方解决方案：全局锁：一阶段提交本地事务前，必须先向 TC（事务协调器）申请全局锁；拿不到就阻塞 / 重试，直到全局锁释放
+
+93.TCC模式：TCC = Try (检查预留) + Confirm (确认提交) + Cancel (回滚撤销)
+			Try 准备阶段：校验参数、校验余额 / 库存，资源冻结、预留锁定，不真正扣减业务数据
+			Confirm 确认阶段：全局无异常，真正提交执行业务扣减，解冻资源、完成扣库存 / 扣款
+			Cancel 取消阶段：全局异常，释放冻结资源、恢复原状，撤销 Try 的所有预留操作
+
+94.Nacos环境隔离：不同环境之间的服务和数据之间需要隔离，因此，Nacos提供了基于namespace的环境隔离功能
+				Nacos中可以配置多个namespace，相互之间完全隔离。默认的namespace名为public
+				namespace下还可以继续分组，也就是group ，相互隔离。 默认的group是DEFAULT_GROUP
+				group之下就是服务和配置了
+
+95.Eureka和Nacos的相似点有：都支持服务注册发现功能，都有基于心跳的健康监测功能，都支持集群，集群间数据同步默认是AP模式，即最全高可用性
+
+	Eureka和Nacos的区别有：
+	Eureka的心跳是30秒一次，Nacos则是5秒一次
+	Eureka如果90秒未收到心跳，则认为服务疑似故障，可能被剔除。Nacos中则是15秒超时，30秒剔除。
+	Eureka每隔60秒执行一次服务检测和清理任务；Nacos是每隔5秒执行一次。
+	Eureka只能等微服务自己每隔30秒更新一次服务列表；Nacos即有定时更新，也有在服务变更时的广播推送
+	Eureka仅有注册中心功能，而Nacos同时支持注册中心、配置管理
+	Eureka和Nacos都支持集群，而且默认都是AP模式
+
+96.线程隔离：	线程池隔离：给每个服务调用业务分配一个线程池，利用线程池本身实现隔离效果
+			信号量隔离：不创建线程池，而是计数器模式，记录业务使用的线程数量，达到信号量上限时，禁止新的请求
+			Sentinel的线程隔离就是基于信号量隔离实现的，而Hystix两种都支持，但默认是基于线程池隔离
+
+97.滑动窗口算法：	在熔断功能中，需要统计异常请求或慢请求比例，也就是计数。在限流的时候，要统计每秒钟的QPS，同样是计数。sentinel中采用的计数器算法就是滑动窗口计数算法
+				滑动窗口计数，就是把时间切成小片段，永远只统计最近一段时间的请求数量，超过就限制，精准不突刺
+
+98.漏桶算法：	简单来说就是请求到达后不是直接处理，而是先放入一个队列。而后以固定的速率从队列中取出并处理请求。之所以叫漏桶算法，就是把请求看做水，队列看做是一个漏了的桶
+			如果"漏桶"满了则多余的"水滴"会被直接丢弃
+			sentinel中的限流中的排队等待功能正是基于漏桶算法实现的
+
+99.令牌桶算法：以固定的速率生成令牌，存入令牌桶中，如果令牌桶满了以后，多余令牌丢弃，请求进入后，必须先尝试从桶中获取令牌，获取到令牌后才可以被处理，如果令牌桶中没有令牌，则请求等待或丢弃
+			Sentinel中的热点参数限流正是基于令牌桶算法实现的
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

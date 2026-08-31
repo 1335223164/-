@@ -1,0 +1,101 @@
+1.Ruo-Yi扩展地址：前端：https://gitcode.com/yangzongzhuan/RuoYi-Vue3/tree/typescript			后端：https://gitee.com/y_project/RuoYi-Vue
+
+2.创建框架好后记得在后端设置mysql和redis相关配置
+
+
+												RBAC
+
+
+3.⭐RBAC：基于角色的访问控制，通过角色来分配和管理用户的菜单权限				用户关联角色，角色关联权限菜单	都是多对多关系，需要五张表
+	⭐@PreAuthorize：是Spring Securtiy框架中用来做权限检查的，运行前先验证权限是否够
+
+
+
+
+4.数据字典：可以存放公共数据减小内存
+
+5.创建表可以选择三个模板：单表(只有自己的表)，树表(关联上下级的表)，主子表
+
+6.后端结构：admin：后台服务		common：通用工具		framework：框架核心	generator：代码生成(可移除)	quartz：定时任务(可移除)		system：系统模块
+
+7.⭐@PreAuthorize：是Spring Securtiy框架中用来做权限检查的，运行前先验证权限是否够
+
+
+
+
+
+
+8.⭐Mybatis：嵌套查询：用于一对多或者多对一		<association>：多对一		<collection>：一对多
+		<association property="region" javaType="Region" column="region_id" select="com.dkd.manage.mapper.RegionMapper.selectRegionById"/>
+			property：VO接收字段		javaType：接收类型		column：传入条件字段		select：执行查询操作方法
+
+
+
+
+9.⭐X File Storage：可以更加简洁使用文件上传到云服务器功能
+
+
+
+												Easy Excel
+
+10.更加方便导入导出excel表
+
+
+
+
+												ElegentPay
+
+11.支付功能的框架，使支付功能更加方便		gitee.com/myelegent/elegent-pay
+
+
+
+												Velocity模板引擎
+
+
+12.velocity是一个java模板引擎，它使用特定语法在模板中嵌入Java对象数据，实现界面与代码的分离					官网：https://velocity.apache.org/
+
+13.⭐使用：	1.初始化模板引擎：VelocityInitializer.initVelocity();										占位符：${}
+			2.准备模板数据模型：VelocityContext velocityContext = new VelocityContext();				velocityContext.put("前端占位符", "内容");
+        		3. 读取模板：	Template template = Velocity.getTemplate("需要映射的文件地址", "UTF-8");
+        		4. 渲染模板：FileWriter fileWriter = new FileWriter("文件存放位置");
+        			渲染		template.merge(velocityContext, fileWriter);
+        			关闭通道	fileWriter.close();
+			
+			## 定义变量
+			#set($name = "velocity")
+			## 输出变量
+			第一种情况：${name} <br>
+			第二种情况：$name <br>
+
+			##定义一个集合
+			#set($list = ["春", "夏", "秋", "冬"])    
+			## 遍历循环
+			#foreach($item in $list)
+   				序号[$foreach.count] $item <br> ## count从1开始 index从0开始
+			#end
+
+	
+												Spring Security
+
+
+14.与RBAC结合使用提供灵活的权限控制
+
+15.使用：导入依赖	配置类
+
+		配置类：1.使用两个注解：@Configuration			@EnableWebSecurity // 开启Spring Security
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,253 @@
+1.@Bulid：对象类使用这个注解，其他类在构建这个类时可以直接通过.builder直接创建
+
+2.nginx负载均衡：webservers是分配的服务器端口，server是反向代理
+
+
+															MD5加密
+
+
+3.⭐加密：账户和密码不能明文存储在数据库中，不然泄露会一眼看出来，所以需要加密
+		使用：DigestUtils.md5DigestAsHex(被加密的字节码)
+
+															Swagger
+
+
+4.⭐swageer：给后端接口自动生成「在线文档 + 调试工具」的框架，现在可以用knife4j框架里面有
+		最常见用法（Java/SpringBoot）		加依赖		加配置类继承WebMVC(@Beean)创建这两个对象ApiInfoBuilder()，Docket(DocumentationType)	  在 Controller / 接口上写注解：
+			@Api：用在类上，例如Controller，对类的说明
+			@ApiModel：用在类上，例如entity，DTO
+			@ApiModleProperty：用在属性上，描述属性信息
+			@ApiOperation：用在方法上，例如Controller方法，说明方法的用途作用
+	
+			访问 localhost/doc.html 就能看到文档页面
+
+
+
+
+5.⭐对象属性拷贝：BeanUtils.copyProperties(对象信息, 目标对象);			//前提两个对象属性名一致		拷贝后还得设置目标对象单独的属性
+
+6.⭐关于使用@RequestBody：前端的请求数据是Json格式才用，是Query不用(也就是前端传的是对象就用，拼接在url地址上的就不用)
+
+7.⭐@JsonFormat的使用：@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	与@DataTimeFormat的区别：Json是把后端响应的时间数据改为Json格式传到前端，Data是把前端请求的时间数据改为后端需要的格式
+
+  ⭐为接口文档分类：区别管理端和用户端的接口文档。		在配置文件中在使用一个Docket方法在子对象下的docket的api里改扫描范围，然后再加入一个groupName(分类名)
+
+
+														消息转换器
+
+
+8.⭐处理时间数据格式的方法：	方法一：上面的注解
+						方法二：在WebMVC配置类中扩展Spring MVC的消息转换器，统一对日期类型进行格式化处理		⭐建议
+							1.重写extendMessageConverters方法
+							2.创建消息转换器对象：new MappingJackson2HttpMessageConverter()
+							3.把消息转换器换成对象转换器：converter.setObjectMapper(对象转换器工具类)
+							4.将上面的消息转换器对象追加到mvc框架的转换器集合中
+							5.converters.add(0,converter);
+
+														公共字段的填充
+
+
+9.⭐AOP：也就是动态代理，使用AOP去为新增方法和修改方法进行对公共字段赋值的操作				通知方法可以接参数JoinPoint
+		        //获取当前被拦截的方法上的数据库操作类型		joinPoint.getSignature(); //方法签名对象		获取注解对象		获取注解值
+        		//获取方法参数--实体·对象
+        		//准备赋值数据
+        		//根据当前不同的操作类型，通过反射为对应的字段赋值
+
+	AOP常用反射方法：	1. 获取目标对象（被代理的类）					Object target = joinPoint.getTarget();
+
+					2. 获取正在执行的方法对象（最核心！反射全靠它）	Method method = ((MethodSignature) joinPoint.getSignature()).getMethod();
+
+					3. 获取方法参数数组							Object[] args = joinPoint.getArgs();
+
+					4. 获取方法名								String methodName = joinPoint.getSignature().getName();
+
+					5. 获取目标类的 Class 对象						Class<?> targetClass = joinPoint.getTarget().getClass();
+
+					6.获取方法上的注解							MyAnno anno = method.getAnnotation(MyAnno.class);
+
+
+
+
+10.⭐工厂模式：从配置属性中读取参数，动态创建对象		交由 Spring 容器统一管理，方便依赖注入
+		使用：工具类(没有@Component)	使用@Bean注解标注方法，返回对象是工具类实例(需要使用注入参数就在方法形参上标注)	最后需要返回工具类实例
+
+11.⭐涉及多表新增操作注意：	1.主表只要插入一条数据，副表需要插入多条数据，所以直接传入集合给Mapper层，让Mapper层遍历
+						2.在传入前还需要为集合里的数据赋值，赋值主表id，如果主表Mapper层使用了@Insert可以在下面使用@Options
+						3.如果是在xml里配置就在xml配置里设置useGeneratedKeys="true" keyProperty="id"	这两个属性
+
+
+														Redis
+
+
+12.Redis是基于内存的key-value结构的数据库
+
+13.Redis存储的key是字符串类型，value有五种常用数据类型：字符串(String)，哈希(Hash)，列表(List)，集合(Set)，有序集合(sorted set/zset)
+
+14.⭐常用命令：
+		字符串操作命令：
+			1.SET key value：			设置指定key的值
+			2.GET key：				获取指定key值
+			3.SETEX key seconds value：	设置指定key的值，并将key的过期时间设为seconds秒
+			4.SETNX key value：			只有在key不存在时设置key的值
+
+		哈希操作命令：
+			1.HSET key field value：		将哈希表key中字段field设为value
+			2.HGET key field：			获取存储在哈希表中指定字段的值
+			3.HDEL key field [field ...]：	删除存储在哈希表中的指定字段
+			4.HKEYS key：				获取哈希表所有字段
+			5.HVALS key：				获取哈希表所有值
+
+		列表操作命令：
+			1.LPUSH key value1 [value2]：	将一个或多个值插入到列表头部
+			2.LRANGE key start stop：		获取列表指定范围内的元素
+			3.RPOP key：				移出并获取列表最后一个元素
+			4.LLEN key：				获取列表长度
+
+		集合操作命令：
+			1.SADD key member1 [member2]：	向集合添加一个或多个成员
+			2.SMEMBERS key： 				返回集合中的所有成员
+			3.SCARD key： 					获取集合的成员数
+			4.SINTER key1 [key2]： 			返回给定所有集合的交集
+			5.SUNION key1 [key2]： 			返回所有给定集合的并集
+			6.SREM key member1 [member2]：	删除集合中一个或多个成员 value
+
+		有序集合操作命令：
+			1.ZADD key score1 member1 [score2 member2]：		向有序集合添加应该或多个成员
+			2.ZRANGE key start stop [WITHSCORES]：				通过索引区间返回有序集合中指定区间内的成员	[加上这个可以把分数返回]
+			3.ZINCRBY key increment member：					有序集合中指定成员的分数加上增量 increment
+			4.ZREM key member [member...]：					移出有序集合中的一个或多个成员
+
+		通用命令：
+			1.KEYS pattern：		查找所有符合给定模式(pattern：比如*是查找所有)的key
+			2.EXISTS key：			检查给定key是否存在
+			3.TYPE key：			返回key所存储的值的类型
+			4.DEL key：			改命令用于在key存在时删除key
+
+15.⭐在java中操作redis：使用spring data redis框架
+			步骤：	1.导入Spring Data Redis的框架
+					2.在yml配置文件里配置Redis的数据源
+					3.编写配置类，创建Redis Template对象	// 设置RedisTemplate对象的连接工厂		//设置redis，key的序列化器
+					4.通过Redis Template对象操作Redis		redisTemplate.ops...		来获取操作类型数据的对象
+
+	
+														HttpClient
+
+
+16.HttpClient：用来提供高效支持Http协议的客户端编程工具包
+	
+17.⭐常用API：	HttpClient
+			HttpClients
+			CloseableHttpClient
+			HttpGet
+			HttpPost
+
+	发送请求步骤：	创建HttpClient对象						CloseableHttpClient httpClient = HttpClients.createDefault();
+				创建Http请求对象						HttpGet httpGet = new HttpGet("http://localhost:8080/...");
+				调用HttpClient的execute方法发生请求			CloseableHttpResponse response = httpClient.execute(httpGet);
+				获取服务端返回的状态码					int statusCode = response.getStatusLine().getStatusCode();
+				解析返回的数据		HttpEntity  response.getEntity()		EntityUtils.toString
+				释放资源			response.close();		httpClient.close();
+	
+
+													微信小程序
+
+
+18.目录结构：	主体部分：app.js(逻辑)		app.json(公共配置)		app.wxss(公共样式表)
+			pages目录下：js	(页面逻辑)		wxml	(页面结构)			json(页面配置)			wxss(页面样式表)
+
+19.JSON工具包可以转换String和json格式	JSONObject
+
+
+
+
+20.⭐通过redis缓存菜品数据，防止过量访问sql数据库导致访问性能下降			(记得再数据库更新数据时清理缓存数据)
+
+
+												Spring Cache
+
+
+21.⭐spring cache：是一个基于注解的缓存功能，只要简单加一个注解，就能实现缓存功能					需要导入依赖使用
+		它提供了一层抽象，底层可以切换不同缓存实现：EHCache	Caffeine	Redis
+
+22.⭐常用注解：	1.@EnableCaching：开启缓存注解，加在启动类上			Cache缓存数据的key格式：cacheNames的值::设置key的值		动态设置key的格式：#返回值.	#result.	#p0.
+				2.@Cacheable：在方法执行前先查询缓存中是否有数据，如果有直接返回，没有就调用方法把方法返回值放入缓存			加在方法上
+				3.@CachePut：将方法的返回值放到缓存中
+				4.@CacheEvict：将一条或多条数据从缓存中删除		清除所有：allEntries = true		清除一个要指定key
+
+
+
+														Spring Task
+
+
+23.spring task：按照约定时间自动执行某个代码逻辑
+
+24.⭐cron表达式：提供cron表达式实现时定任务的触发时间			规则：分为6-7个域，由空格分开，每个域代表一个含义(秒，分钟，时，日，月，周，年)	日或周往往只定义一个不定义的使用?
+
+25.通过在线生成器来指定时间：https://cron.qqe2.com/
+
+26.⭐使用SpringTask：1.导入框架	2.启动类添加@EnableScheduling注解开启		3.自定义定时任务类(task包下，还要交给Bean对象)		4.在类里使用@Scheduled注解(里面是表达式)
+
+
+
+														WebSocket
+
+
+27.简介：是基于TCP的新的网络协议，它实现了游览器于服务器双工通信--游览器和服务器只需要完成一次握手，两者之间就可以创建持久性的连接，并进行双向数据传输
+
+28.应用场景：视频弹幕，网页聊天，实况更新
+
+29.⭐使用：1.导入依赖	2.创建配置类(ServerEndpointExporter)工厂模式		3.自定义websocket包(@ServerEndpoint("/ws/..."))		4.定义回调方法
+		回调方法注解：1.OnOpen:连接成功调用的方法		2.OnMessage:收到客户端信息调用的方法		3.OnClose:连接关闭调用的方法
+		注：前端也要写相应的回调方法		访问路径是ws开头不是http		如果使用了nginx代理也得在配置文件里修改代理访问路径
+		还需要自己单独写一个方法用于向前端发送数据，数据格式为JSON！！
+
+
+														Apache POI
+
+
+30.apachepoi：是处理微软各种文件格式的项目，可以使用POI在java程序中对微软各种文件进行读写操作
+
+31.使用：1.导入依赖(两个)		2.创建方法：	1.创建工作蒲(new XSSFWorkbook();)
+									2.创建工作表(XSSFSheet sheet = excel.createSheet("工作表1");)
+									3.创建行对象(sheet.createRow(0);)						行号从0开始
+									4.创建单元格对象和赋值(row.createCell(0).setCellValue("编号");)	单元格索引也是从0开始
+									5.输出到磁盘使用：FileOutputStream out = new FileOutputStream(new File("C:/poi.xlsx"));		excel.write(out);		.close(关闭通道)
+
+									1.创建输入流：new FileInputStream(new File("excel文件地址"))		this.getClass().getClassLoader().getResourceAsStream("包下位置");
+									2.创建工作蒲对象：XSSFWorkbook excel = new XSSFWorkbook(输入流)
+									3.获取工作表对象：excel.getSheet("excel文件名称");			获取最后一行行号	sheet.getLastRowNum();
+									4.获取行对象：sheet.getRow(0);
+									5.获取单元格对象：row.getCell(1).getStringCellValue();		使用完记得关闭通道
+
+
+														VueX
+
+
+32.vuex：用于定义和展示共享数据		引用：{{store.state.}}
+
+33.store包下：属性：	1.store：		定义共享数据
+				2.getters：
+				3.mutations：	修改共享数据只能通过这个实现，必须是同步操作(context)
+				4.actions：	通过这个可以实现异步操作，在这个中调用mutations实现		具体操作就是调用axios访问后端(方法接收context)
+				5.modules：
+
+
+														TS
+
+
+34.TS：在创建变量时可以加上	：数据类型			或者参数，返回值
+
+35.使用ts要安装： npm install -g typescript
+
+36.			字符串类型 string
+			数字类型 number
+			布尔类型 boolean
+			数组类型 number[],string[], boolean[] 		依此类推
+			任意类型 any 						相当于又回到了没有类型的时代
+			复杂类型 type 与 interface
+			函数类型 ()=> void 					对函数的参数和返回值进行说明
+			字面量类型 "a"|"b"|"c" 				限制变量或参数的取值 		类似枚举
+			class类 class Animal					和java类功能一致
+
+37.

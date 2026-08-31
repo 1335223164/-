@@ -1,0 +1,1251 @@
+												HTML-CSS
+
+1.CSS：层叠样式表，用于控制网页样式(表现)			标签语言不区分大小写
+
+	img标签用于上传图片src(属性)="图片存放位置"；	
+	a标签用于使用超链接有两个属性：1.href="指向的网址"  中间可以加名字	2.target ="-blank(新窗口打开)/-self(本窗口打开，默认)"；
+
+2.使用CSS样式方法：
+	1.⭐行内样式：使用span标签(无意义)包裹需要改变的内容在使用style属性更改样式：<span style = "color:gray;"> 2024年5月15日 20:07 </span>
+	2.⭐内部样式：写在head标签中，用style标签定义样式：<style> span{ color : gray ; } </style>	这样使用span标签的样式都会改变
+	3.⭐外部样式：写在单独的.css文件中，需要使用link标签在网页引用	  把span{ color : gray ; }拿到css文件中就行。	使用span标签的样式都会改变
+				然后再head位置定义一个link标签有两个属性：1.rel="styblesheet"(引入的是一个层叠样式表)	2.href="要访问的css位置和名字"
+3.颜色表现方法：
+	1.英文关键词：red，green...	
+	2.rgb表示：rgb( r, g, b )	取值0-255			示例：color: rgb(153, 153, 153);
+	3.rgba表示：rgba( r, g, b, a) rgb三原色取值0-255，a表示透明度0-1；
+	4.十六进制表示：#rrggbb	简化的rgb表示，	#000000、#ff0000.	简写：两个一样的字母或者数字可以缩小成一个：#000、#f00
+
+4.⭐CSS选择器选择需要设置样式元素（标签）的
+	1.标签选择器{}：span { 样式....}	或者 h1{.......}								优先级最低			text-decoration: none;去除超链接下划线
+	2. .class属性值{}：	.cls{....}	先给标签定义一个类，class="cls"		就行了		优先级中间
+	3.#id选择器{}：	#hid{......}		先给标签定义一个id ：id="id1"		就行了		优先级最高
+	4.分组选择器：	h1,h2{......}		同时选h1和h2标签
+	5.标签名称[ 属性 ]： input[ type ]	{.....}	选择带有type属性的input标签
+	6.	input[ type="text" ]{.....}		选择带有type属性值为text的标签
+	7.后代选择器：form input{.....}		选择form标签内所有的input标签
+
+5.视频设置：    <video src="视频位置" controls autoplay width="800" height="450"></video>		⭐<br>换行
+			⭐controls: 显示视频播放控件											⭐<p>段落标签		
+        		⭐autoplay: 自动播放						
+        		⭐width: 视频宽度			宽度和高度只设置一个即可
+        		height: 视频高度			单位：px(像素点)    百分比(相当于父元素的百分比) 
+
+6.图片设置：<img src="位置" alt="长江">	alt属性：图片加载失败时，显示的文字
+		相对路径：./当前目录(可以省略)		../上一级目录
+
+7.修改段落内容样式：	⭐加粗：<b>	和  <strong>	直接定义要加粗的文字
+				<u><ins>		下划线
+				<i><em>		倾斜
+				<s><del>		删除线
+			       	用CSS样式定义：在style里定义p段落的行高等
+
+			       	⭐行高：line-height : 2；	两倍行间距
+				⭐空格：&nbsp;表示一个空格		小于号&lt    大于号&gt
+				⭐首行缩进： text-indent: 2em; 	 缩进2个文字宽度 
+				⭐text-align：	left/right/center			(文本对齐方式)
+
+8.⭐让正文内容对两边留白，居中显示：
+		1.定义一个容器确认需要修改的范围：比如定义一个div标签，里面是正文内容	(为div定义一个编号，好方便使用内部样式的id选择器)
+		2.使用CSS样式定义用id选择器去修改样式：
+		 width: 70%;	//占页面百分之七十
+            	margin-left: auto;	//auto：代表居中显示
+            	margin-right: auto;	//margin代表外间距的控制
+
+9.盒子模型(整个页面是个盒子，内容与页面之间距离)：会使用div和span两个没有语义的布局标签
+	⭐div：一行只能显示一个(独占一行，自动换行)		宽度是父元素的宽度，高度默认由内容撑开		可以设置宽高
+	⭐span：一行可以显示多个	宽度和高度默认由内容撑开		不可设置宽高
+
+10.⭐div常用的设置：width:200px;		内容的宽高
+				height:100px;
+				background-color:		背景颜色
+				padding:	20px,20px,20px,20px;	内边距		
+				border:	20px	 solid #6bd5d7;		边框		第一个值为线条宽度	第二个值为什么类型(实线)线条
+				margin:	30px,30px,30px,30px	;	外边距
+				box-sizing: border-box;			让盒子大小改变为包含内边距和边框		就是把为内容设置的宽高把内边距和边框算进去了
+
+11.左右对齐：	1.display: flex		//设置为弹性布局
+			2.justify-content: space-between	//然后再设置整个标题下元素靠左右对齐
+
+12.⭐flex布局：是弹性布局，是一种一维的布局模型，要么布局内元素横向要么纵向。
+	       属性：display:			flex	使用flex布局		
+			 flex-direction:		row/colum	定义主轴方向：水平向右(默认)/垂直向下
+			 justify-content:		flex-start  /  flex-end  /  center / space-around  / space-between  ：1.从头开始	   2.从尾开始    3.在主轴居中    4.有间距排列    5.先两边在中间
+
+13.⭐表单标签：<form>负责采集数据			<form action="位置" method="get/post">
+		属性：action：规定提交表单时向何处发送表单数据，URL
+			 method：规定用于发送表单数据的方式，GET(默认)、POST		
+			get：出现在URL后面：seve/?name=tom&age=20	特点：1.包含隐私数据，不安全	2.在游览器中get请求数据中大小有限制，不适合大数据
+			POST：表单数据会在消息体或者请求体中提交到服务端(F12中网络中的负载显示)	特点：1.安全	2.没有请求大小限制
+
+	   ⭐表单项：注意：表单项要想采集数据必须设置name属性，表示当前表单项的名字，同一组数据，name值必须一样		value：提交返回的值
+			1.<input>定义表单项，通过type控制输入形式
+			text：输出字段		password：定义密码字段		radio	：定义单选按钮		checkbox：定义多选按钮		file：定义文件上传按钮
+			date/time或者datetime-local：定义日期/时间或者日期时间		hidden：定义隐藏域		submit/reset/button：定义提交按钮/重置按钮/可点击按钮
+
+			使用label标签可以让选择按钮体验更好，不用点框点名字也能选中
+
+			2.<select>定义下拉列表	子标签<option>：定义列表选项
+
+			3.<textarea>定义文本域(大型输入框)
+
+14.定义表格的标签：table	
+	子标签有：<thead>：还有<tr>/<th>	tr定义表头的行，然后在tr里面用th定义行的单元格
+			<tbody>	还有<tr>/<td>	tr定义数据的行，td定义行里的单元格
+			⭐border-collapse: collapse;		合并单元格
+
+15.footer(无语意)：一般用于定义底部域的：就是一些声明
+
+												JavaScript
+
+16.JS由ECMAScript：JS基础语法核心知识，包括变量，数据类型，函数，流程控制，对象等
+	BOM：游览器对象模型，用于操作游览器本身，如：网页弹窗，地址栏操作，关闭窗口
+	DOM：文档对象模型，用于操作HTML文档，如：改变标签内容，改变标签内字体样式等				
+
+17.JS引入方式：	⭐1.内部脚本：将js代码定义在<script></script>标签之间，一般会放在<body>标签底部			alert用来提示
+			2.外部脚本：将js代码定义在外部JS文件中(只需要写要用的功能的代码)，通过<script src="位置" ></script>引用就行
+
+18.⭐JS中变量的声明：用let(弱类型语言，变量可以存不同值)声明变量			alert();		是弹出框提示
+			     	  用const声明常量								console.log();	是输出到控制台		document.write();	将值写在body区域(不常用)
+	
+19.⭐数据类型：number：定义数字( NaN：不是数字的数字)		boolean：true，false		null：对象为空(null,Null,NULL完全不同)	
+			undefined：声明变量未初始化时，默认为undefined		string：字符串，推荐使用单引号
+			⭐通过typeof运算符可以知道数据类型
+			⭐反引号引起来的字符可以作为模板字符串 - 简化字符串的拼接		`我是${name}，我今年${age}岁`   用${}化简，不然要像java一样用加号
+
+20.函数：⭐通过function关键字进行定义(函数用于执行特定任务和java中方法类似)		
+		具名函数：	function add(a,b){ return a+b; }
+		匿名函数：1.函数表达式：let add1 = function(a,b)				2.箭头函数：let add2 = (a,b) => {
+
+21.自定义对象：   let user = {
+    				name: '张三',
+    				age: 18,	
+    				sex: '男',												调用对象值：consple.log(user.name);
+    				show: function(){		show(){							调用对象方法：user.show();
+      				alert(this.name + ',' + this.age + ',' + this.sex); }}		⭐如果使用箭头函数，这里的this指向的是父级对象
+
+22.⭐json多用于作为数据载体，写法与JS对象类似但是键值用双引号括起来				本质就是字符串			用来输出对象全部内容
+	JSON.stringify(..)	把对象转为json(字符串)
+	JSON.parse(....)		把json转为对象		跟定义对象差不多但是大括号外面有个单引号，里面键值为双引号
+
+23.DOM：将标记语言各个组成部分封装为对应对象：Document：整个文档对象	Element：元素对象	Attribute：属性对象	Text：文本对象		Comment：注释对象
+
+24.⭐获取DOM对象：document.querySelector('选择器')	得到的是第一个元素		⭐title1.innerHTML = '修改后的文本';		⭐h1的innerHTML方法可以修改或者返回值
+				document.querySelectorAll('选择器')	得到全部元素返回数组
+
+25.事件监听：⭐事件源(DOM对象).addEventListener('事件类型', 事件触发执行的函数);
+	鼠标事件：	单击事件：click		鼠标移入：mouseenter	鼠标移出：mouseleave	
+	键盘事件：按下触发：keydown	抬起触发：keyup	
+	焦点事件：获得焦点：focus		失去焦点：blur
+	表单事件：输入触发：input		提交触发：submit
+
+26.⭐引用工具类函数方法：导包：import { 方法名(可以多个) } from "位置";			把JS设置单独拿到一个文件中
+		前提工具类的函数前必须定义export关键字公开  export function ....		
+		最后还得在html文件中的<script src="位置" type="module">			设置模块化属性
+
+													Vue
+
+27.使用Vue模块：  <div id="app">
+    				<h1>{{message}}</h1>
+  				</div>
+    			     <script type="module">
+      				// 引入Vue
+      				import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+      				createApp({
+        			data(){		直接输入定义的方法名选择前面有小方块的
+          			return {
+            			message:'Hello Vue'}}}).mount('#app')</script>				
+
+28.⭐vue常用指令：v-for：列表渲染，遍历容器的元素或对象属性		v-bind：为html标签绑定属性值(动态)，如设置href，css样式等		v-on：为html标签添加绑定事件
+	v-if/v-else-if/v-else：条件性渲染某元素	v-show：根据条件展示某元素，区别在于切换的是display的值		v-model：在表单元素上创建双向数据绑定
+	
+29.⭐v-for:	<标签名  v-for="(item,index(可以不写) in items) : key=item.id>{{⭐item.定义的名字}}</标签名>		item是自定义的数组中的元素名	items是数组名
+				⭐插值表达式(  {{....}}  )不能出现在标签内部 
+
+30.⭐v-bind：	<标签名 v-bind : src(属性名)="item.此属性的方法名">			简化后：<标签名 : src(属性名)="item.此属性的方法名">	      ⭐因为插值表达式不能出现在标签内部，所以不能添加{{}}
+
+31.⭐v-if：	<标签名 v-if="条件">内容</标签名>	如果条件符合就显示内容，不符合就不显示	用于不频繁切换		要else就在后面重新接一个<标签名 v-else>...
+
+32.⭐v-show：	<标签名 v-show="条件">内容</标签名>	如果条件符合就显示内容，不符合就不显示	与if不同的是它不管是不是都会显示，但是会通过底层CSS样式display隐藏		用于频繁切换
+
+33.⭐v-model：先用searchForm：{ name：'', gender: '',}方法定义一个数据模型，采集数据在data里面		在在搜索框标签那定义<标签名 v-model="方法名.变量名">
+
+34.⭐v-on：<标签名 v-on: 事件名="方法名">	简写<标签名 @事件名="方法名">		前提先定义一个methods: { 方法名(){}...}	不在data方法里面
+
+															Ajax
+
+35.Ajax：	作用：1.数据交换：给服务器发送请求，并获取数据	      2.异步交互：不重新加载页面情况下，与服务器交换数据并更新部分网页的技术，如：搜索联想，用户名是否可用等
+		使用：<script src="地址">		与vue不同直接访问
+				axios({
+					method: 'GET'				method：请求方式，	GET/POST
+					url: '请求路径'				url：请求路径
+					}). then(( result ) =>{			
+					console.log( reult.data) ;		data：请求数据 (POST)
+					}).catch((err) =>{			params：发送数据时携带的url参数 如.....?key=val
+					alert(err); });				
+
+36.⭐axios方法简化：axios.请求方式( url [, data [, cofig ] ]).then((result) =>{.....			可以在网页输入url地址的后面写?name=..	当作查询条件
+
+37.async和await使异步变为同步操作	⭐async用来声明一个异步方法，await是用来等待异步任务执行的，取代then		
+		async sarch(){ 
+		let result = await axios.get('.....');
+		this.empList = result.data.data}}
+	注：await关键字只在async函数中有效，await关键字取代then函数，等待返回值才会往下执行
+
+38.vue的生命周期方法：	beforeCreate：创建前	Created：创建后	beforeMount：加载前	⭐Mounted：加载完成后	beforeUpdate：数据更新前	Updated：数据更新后
+	钩子方法			beforeUnmount：组件销毁前	Unmounted：组件销毁后
+		
+															Maven
+
+39.在maven中导入依赖	在pom.xml文件中输入<dependencies>导
+
+40.maven的坐标：坐标是资源(jar)的唯一标识，通过坐标确定唯一的资源位置，使用坐标定义项目或引入项目中需要的依赖
+		坐标由：groupId：定义当前maven项目隶属组织名称(一般是域名反写：com.itheima)
+			    artifactId：定义当前maven项目名称(通常是模块名)
+			    version：定义当前项目版本号			SNAPSHOT：快照版本，还在开发			RELEASE：可用于发行的版本
+
+41.⭐maven的依赖配置：	1.在pom.xml中编写一个<dependencies>标签
+					2.在<dependencies>标签中  使用<dependency>引入坐标
+					3.定义坐标的groupId，artifactId，version。然后点刷新按钮，就引入了
+
+42.maven的排除依赖：⭐在<dependency>里面 使用<exclusions>标签排除		在使用<exclusion>在里面选定坐标，不用版本号
+
+43.maven的生命周期：clean：清理工作	default：核心工作(编译，测试，打包，安装...)	site：生成报告，发布站点
+				clean	(删target)			compile(编译)，test，package(打包)，install(安装到本地仓库)			同一套生命周期(clean不是)运行后面阶段的话，前面都会运行
+
+44.单元测试的断言：⭐用到Assertions工具类.assert..... ()
+
+45.⭐常用注解：@ParameterizedTest：参数化测试的注解(可以让单个测试运行多次，每次运行时仅参数不同)			用了这个注释就不要@Test，与@ValueSource搭配使用
+			@ValueSource：参数化测试的参数来源，赋予测试方法参数
+				
+			@DisplayName：指定测试类、测试方法显示的名称(默认为类名、方法名)
+
+			@BeforeEach：用来修饰一个实例方法，该方法会在每一个测试方法执行之前执行一次。
+			@AfterEach：用来修饰一个实例方法，该方法会在每一个测试方法执行之后执行一次。
+			@BeforeAll：用来修饰一个静态方法，该方法会在所有测试方法之前只执行一次。
+			@AfterAll：用来修饰一个静态方法，该方法会在所有测试方法之后只执行一次。
+
+46.在引入依赖时候加上<scope>compile(默认)/test..	可以限制进行测试方法的使用地方，默认是哪里都可以使用，test是只能在测试类使用
+
+															SpringBoot
+
+47.使用Spring时，要在类名上方加入注解表名此类用来干什么的
+	⭐1.@RestController：请求处理类		2.@SpringBootApplication：启动类		3.@SpringBootTest：测试类	
+	4.@RequestMapping("请求路径(/hello)")：用于将 HTTP 请求映射到具体的处理方法或类
+
+48.http协议：是无状态的协议，对事物处理没有记忆能力，每次请求响应都是独立的	(多次请求不能共享数据，但是速度快)
+
+49.http请求协议：请求数据格式，第一行为请求行(请求方式，请求路径，协议)
+		请求头：1.Host：请求的主机名	  2.User-Agent：游览器版本	3.Accept：游览器接受的数据类型		4.Accept-Language：游览器偏好语言，可以返回不同语言的网页		
+			     5.Accept-Encoding：游览器支持的压缩类型		6.Content-Type：主体数据类型		7.Content-Length：请求主体的大小
+
+50.要处理HTTP请求的方法 request，需要接收一个⭐HttpServletRequest 对象作为参数。该方法用于处理访问 /request 路径的请求		
+				        String method = request.getMethod(); 		//1.获取请求方式
+        				String requestURI = request.getRequestURI();	//2.获取请求路径：这个拿到的是后面的请求路径(/request)		⭐URL拿到的才是完整路径，并且需要用toString
+       		 			String protocol = request.getProtocol();		//3.获取请求协议
+  					String name = request.getParameter("name"); 	//4.获取请求参数 - name
+  					String accept = request.getHeader("Accept");	//5.获取请求头 - Accept
+	
+51.http响应协议：响应行状态码：1开头的表示临时状态码(已经接受)	2开头的表示已经成功接受，处理完成		3开头：重定到其他地方，让客户端在发一次请求
+				4开头：客户端错误-如请求了不存在的数据，客户端没被授权			5开头：服务端错误-如程序抛出异常
+
+响应头：1.Content-Type：响应数据类型		2.Content-Length：响应主体的长度		3.Control-Encoding：该响应的压缩算法
+	     4.	Cache-Control：指客户端如何缓存，如max-age=300；表示最多缓存300秒		5.Set-Cookie：告诉服务器为当前页面域所在的域设置cookie
+
+52.设置响应数据：//方式一：使用HttpServletResponse对象，响应数据
+    				@RequestMapping("/response")
+    				public void response(HttpServletResponse response) throws Exception {
+					response.setStatus(HttpServletResponse.SC_OK);		//1.设置响应状态码     通常不用设定
+				 	response.setHeader("name", "zzh");					//2.响应头
+				 	response.getWriter().write("<h1>Hello World</h1>"); 	//3.响应体
+      				 	response.getWriter().close();						//关闭流  }
+
+			//方式二：使用ResponseEntity对象，响应数据		Spring提供的方式
+    				@RequestMapping("/response2")
+    				public ResponseEntity<String> response2() {
+        				return ResponseEntity.status(HttpServletResponse.SC_OK).header("name", "sst")
+                				.body("<h1>Hello sst</h1>");	}
+
+53.⭐使用hutool工具类，代替io流(太原始了)	先在pom文件里添加hutook依赖		hutool里面包含了io操作工具类，字符串操作工具类，文件上传的工具类等等
+	使用Io工具类就用	IoUtil.			readLines()第一个数据为读取流，第二个为字符集格式(UTF-8)，第三个为new一个集合
+	
+	InputStream in = ⭐this.getClass().getClassLoader().getResourceAsStream("user.txt");	使用反射拿到文件下的txt文件并让输入流读取，获取输入流
+
+	⭐要把一个集合里的数据封装给对象可以用Stream流的map方法进行加工，使用String的split分割方法，用数据里的逗号分割，放入数组中去，然后用数组索引取值并赋给相应包装类的成员变量
+				⭐LocalDateTime.parse(parts[5], DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));	调用LocalDateTime的parse方法转成相应格式
+
+	⭐返回给前端的数据要Json格式，如果要返回的是集合可以把返回值类型改为集合类型，再return这个集合名就能自动返回Json格式
+		⭐这是因为@RestController注解底层封装了另一个注解@ResponseBody->作用：将Controller返回值直接作为响应体的数据直接响应，如果是对象/集合会先转Json再响应
+
+54.⭐三层架构：Controller：控制层，接受前端发送的请求，对请求处理，并响应
+			Service：业务逻辑层，处理具体的业务逻辑				接口实现
+			Dao：数据访问层，负责数据访问操作，对数据增删改查		接口实现
+
+55.⭐实现(三层架构)高内聚低耦合：通过Spring提供的非常重要的两个方法：
+	⭐1.控制反转(IOC):对象创建的控制权由程序自身转移到外部(容器)，这种思想称为控制反转		(将实现接口类创建的对象放入一个容器，供下一层使用)
+					⭐Bean对象:IOC容器中创建，管理的对象，叫做Bean对象
+		⭐使用@Component注解代表了这个类由IOC容器管理 								将Dao和Service层的实现类，交给IOC容器管理
+
+	⭐2.依赖注入(DI):容器为应用程序提供运行时，所依赖的资源，称之依赖注入
+		⭐在成员变量上面使用@Autowired注解为这个成员变量注入对象						为Controller及Service注入运行时所依赖的对象
+
+56.⭐@Component是不属于以下三类时使用的
+	@Controller：标注在控制层上
+	@Service：标注在业务层上
+	@Repository：标注在数据访问层类上(由于于mybatis整合，用的少)
+
+57.IOC的注解想要生效必须使用@ComponentScan注解扫描才行，但是在启动类处底层有这个注解所以省略，但是只能扫描启动类这个包下的
+
+58.⭐@Autowired有三种依赖注入方式：	1.属性注入：在成员变量上直接标注
+								2.构造函数注入：在创建成员变量时(添加final增强安全性)，在下方创建(本类)构造函数，传入的是成员变量
+								3.setter方法注入：创建(需要注入类的)set方法，里面传入成员变量和构造方法类似
+
+59.⭐如果@Autowired注解的成员变量的接口实现了多个类，也就是有多个相同类型的bean，在注入时会报错
+		1.@Primary：在你想被注入的类上方加入
+		2.@Qualifier：在@Autowired下表注并在括号内输入你要被注解的实现类名字(首字母小写)
+		3.@Resource(name="首字母小写名称):代替@Autowired和@Qualifier，直接变成一行代码
+		@Autowired和@Resource区别：1.@Resource是java官方提供的，@Autowired是框架提供的。	2.@Resource是按名称注入的，@Autowired是按类型注入的
+
+													MySOL
+
+60.MySQL数据库：是关系型数据，建立在关系模型基础上，由多张相互连接的二维表组成的数据库
+
+61.SQL语言：⭐1.DDL：数据定义语言，定义数据库对象	
+			查询所有数据库：show databases;		查询当前(正在使用的)数据库：select database();		使用/切换数据库：use  数据库名;		
+			创建数据库：create database [ if not exists ]  数据库名  [ default charset utf8mb4 ];		删除数据库：drop database [ if exists ]  数据库名;		exists是存在的意思
+
+			DDL表结构创建：create table 表名字(	字段1 字段类型  [约束]  [comment 字段1注释],.....	)[comment 表注释]；		[ ]内的都是可写可不写的
+			⭐约束：		非空约束：not null			唯一约束：unique			主键约束(非空且唯一，最多一个比如ID)：primary key	//在后面加auto-increment	主键自动生成
+								默认约束：default					外键约束：foregin key	(让两张表的数据建立连接，保证数据的一致性和完整性)
+
+			⭐数值类型：unsigned：无符号类型		char(10):是定长字符串，这个字符串长度固定是10，无论输入几个字符。		varchar(上限长度):是变长字符串输入几个就占几个。
+											blob：二进制		text：文本字符串							存图片或者视频一般都是存路径去找所以用varchar		
+			⭐基础字段(基本上创建表都要带这个字段)：1.id 主键  2.create_time 创建时间  3.update_time 修改时间
+
+			⭐DDL表字段的改删：alter table 表名  方法名 字段名 .....
+
+
+		⭐2.DML：数据操作语言，对数据增删改
+			⭐添加数据：INSERT：指定字段添加数据：insert into 表名(字段1,字段2) values (值1,值2);		全部字段添加数据：insert into 表名 values (值1,值2,.......);	
+				要加多个数据在括号后面输个逗号继续加就行。
+		
+			⭐修改数据：UPDATA：updata 表明 set 字段名1 = 值1 ，字段名2 = 值2,.....	[where 条件];	更新的条件	(最好带上条件)
+	
+			⭐删除数据：DELETE：delete from 表名 [where 条件];	如果没有条件，会删除整个表的数据
+			
+
+		⭐3.DQL：数据查询语言，查询数据记录
+			⭐查询数据：SELECT(用的很多)：
+			select  字段列表		from 表名列表	 where 条件列表		 group by	    分组字段列表		having  分组后条件列表	  order by 排序字段列表	limit 分页参数
+
+			⭐基本查询：select 要查询的字段用逗号分割罗列出来 from 表名。		起一个别名可以在字段后面加一个 as 别名  (as可以省略)		如果想去重可以在字段前加distinct
+
+			⭐条件查询：where 字段 条件		between 条件 and 条件(包含两个条件的区间)	in(条件)：只要包含这些条件其一的全部信息		
+										like '--'模糊匹配,下划线代表单个字符，%代表任意字符	//可以用于查什么两个字名字啊，姓李的人啊(李%)	名字里带二字的(%二%)
+
+			⭐分组查询：	聚合函数：count(*)   max	min	avg	sum：聚合函数不参与null值统计，聚合函数是方法放在字段前面把字段放括号括起来
+				select  字段列表	  from  表名列表where 条件列表   group by  分组字段名  having 分组后的条件		//having和where区别：having可以对聚合函数判断，where是用来查询的
+				⭐分组之后，select后字段不能随便写，只能写分组字段和聚合函数			having 条件
+
+			⭐排序查询：接在分组查询后：order by 排序字段，排序方式;	排序方式：升序(asc)默认	降序(desc)
+
+			⭐分页查询：limit 起始索引，每页查询记录数;	起始索引默认是0			起始索引=(页码-1)*每页记录数								//limit是MySQL方言
+
+		4.DCL：数据控制语言，创建数据库用户，控制数据库访问权限
+
+															Mybatis
+
+62.连接数据库信息需要的四个必要：	url地址	数据库驱动的类名	数据库账户和密码
+							⭐spring.datasource.url=jdbc:mysql://localhost:3306/db02(数据库名称)
+							⭐spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+							spring.datasource.username=root
+							spring.datasource.password=1234
+
+63.⭐准备工作：1.创建springboot项目，引入Mybatis相关依赖	2.准备数据库表User，实体类User	3.配置Mybatis(在项目mian包下的配置文件的application.properties中连接数据库信息)
+			4.编写Mybatis程序：编写Mybatis的持久层接口，定义SQL
+
+64.⭐编写Mybatis程序：	定义一个持久层包可以是dao，一般是mapper在里面创建一个接口，在接口上定义@Mapper //应用程序在运行时，会自动为这个接口创建实现类对象(代理对象)		
+					并且会将这个实现类对象存入IOC容器中-bean													接口名一般在后面加上Mapper
+					然后定义一个方法上面要加上注解(使用什么SQL语句就用什么比如：查询Select 增加Insert...)然后括号内的是SQL语句	返回值根据情况而定，查询一般是返回集合<对象>
+
+65.注：//在使用SQL方法注入的注解时因为打方法代码没有提示可能会出错，所以可以右键，然后选择上下文操作，点击注入语言或引用，然后搜索MySOL使用后里面文本会被识别为语句并给你提示
+	辅助配置：往控制台输出日志：打mybatislog会自动联想出来		mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+
+66.切换线程池：先在pom文件里把druid依赖添加进来，在到配置文件里准备连接数据库步骤时添加一步：spring.datasource.type=com.alibaba.druid.pool.DruidDataSource
+
+67.⭐删除操作：@Delete("delete from user where id = #{id}")		//一般不会直接把值写死，会使用占位符，把需要删的值传递到接口方法，接口方法处来接收！
+			一般增删改不要返回值，但是也有返回值，返回的是一个整数(修改的行数)
+			#{}和${}：前面的是占位符涉及到传参数都用这个(预编译，安全)。后面的是拼接符，涉及到传动态表名或者字段名的时候用(很少)
+
+68.⭐新增操作：@Insert("insert into user(...) values(#{username},#{password},#{name},#{age}")		括号内的是实体类对象的属性名
+			void addUser(User user);		这样就不会写死，到时候调用方法时在创建对象就行
+
+69.⭐更新操作：@Update("update user set username = #{username},password = #{password}, name = #{name},age = #{age} where id = #{id}")
+   			void update(User user);			条件为id的值也放在用户对象里了，在创建对象时，为id赋的值就是条件的值
+
+70.⭐查询用户：@Select("select * from user where username=#{username} and password = #{password}")		⭐这里面的名字起的是@Param命名的名字(在spring骨架下可以省略)
+    			User findByUsernameAndPassword(@Param("username") String username, @Param("password") String password);	//@Param：是给参数取名字的方便编译使用(多个参数用)	
+				//条件不多可以直接传到方法中来，因为查询的只有一个对象，所以直接返回对象	
+
+71.⭐XML配置文件(配置SQL语句)：XML映射文件必须与Mapper包名文件名一致		namespace属性与接口完全名称一致		id为方法名		resultType为包装类全名
+							<?xml version="1.0" encoding="UTF-8" ?>
+							<!DOCTYPE mapper
+        							PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        							"https://mybatis.org/dtd/mybatis-3-mapper.dtd">	//这个可以去网上查(配置SQL语句映射)
+
+							<mapper namespace="com.itheima.mapper.UserMapper">		//namespace属性和接口全名一致
+    								<select id="findAll" resultType="com.itheima.pojo.User">		//id属性代表方法名		resultType代表封装对象全名
+        								select * from user								//SQL语句
+    								</select>
+							</mapper>
+72.⭐XML配置文件(辅助配置)：可以在主配置文件(application.properties)下使用mybatis.mapper-locations=classpath:(后面的是存放路径)mapper/*xml这条指令来指定存放路径
+
+73.⭐配置文件格式：三种：properties，yaml，yml(yaml和yml格式差不多yml用的多)		接在application后面的		如果是0开头的数，0必须打引号''
+		yaml格式：spring:																					定义数组，list集合等：hobbby：	//因为没有键这么定义
+				    datasource:																								       - java
+					  url: 	jdbc:mysql://localhost:3306/db02	//yaml键值对之间用冒号分开，并且后面必须跟空格，同类型还必须对齐					       - game
+					  username: root
+		
+																部门管理
+
+74.接口文档：定义好格式规范，命名规范等，供前后端开发
+
+75.restful规范：请求路径后不用带方法名，直接带id就行，但是请求方法变为增删改查方法(post，delete，put，get)	资源一般后面加s
+
+76.apifox作用：对服务端开发的功能接口进行测试(因为游览器只支持get方式)
+
+77.⭐工程搭建：1.创建springboot工程，引入依赖(web，mybatis，mysql，lombok....)	
+			2.创建数据库表(dept)并在applications.yml中配置数据库基本信息	
+			3.准备基本代码结构，引入实体类(Dept：封装数据库表信息成对象)和统一响应结果封装类(Result：统一返回值结果，便于管理维护)		⭐之后的增删改查方法的返回值都为Result
+
+78.⭐如果想限定请求方式：⭐@GetMapping("/depts")	什么请求方式就以什么请求方式开头
+				(一般不用)或者在@RequestMapping(value = "/depts" method = RequestMethod.GET )	新加属性确定方式
+
+79.⭐创建时间和更新时间没封装成功原因：	因为在Mybatis中实体类名与数据库查询返回字段名一致会自动封装，不一致就会导致失败
+								而数据库的时间字段是下划线分割的，实体类则是驼峰式导致不一样所以失败了
+		解决办法：	方式一：在@SQL语句，上方使用@Results( { @Result(column = "create-time", property = "createTime"),.... } )	来进行手动封装
+				方式二：在字段后面起别名(as)	create-time createTime,updata-time updataTime
+				方式三：⭐在yml文件里配置驼峰命名：mybatis: camel(小名): true
+
+80.Nginx的反向代理，前端工程请求服务器的地址为：localhost:90/api/depts		并不会直接访问后端的端口号，而是访问代理服务器，通过代理服务器去访问后端服务器	这是一种网络架构
+				优点：安全，灵活，负载均衡
+	
+81.⭐进行删除操作：	方法一：注解改为@DeletMapping		要删除的id信息由前端页面传过来，所以可以使用原始的请求体(HttpServletRequest request)方法来传。	//不推荐
+				方法二：⭐通过Spring提供的@RequestParam注解，将请求参数绑定给方法形参		注：只要声明了这个注解，该参数在请求时必须传递，如果想不传添加属性required=false
+			public Result delete(@RequestParam(value = "id",required = false) Integer deptId)		//因为添加了required属性并且为false所以不带参数也行
+				⭐最好还是使用路径参数，这样符合Restful风格
+				方法三：如果请求参数与形参变量名相同，直接定义方法形参接受即可(即省略@RequestParam)
+			public Result delete(Integer id){
+
+82.⭐进行增加操作：	使用@postMapping注解	然后public Result add(@RequestBody Dept dept){	用RequestBody将对象封装为Json格式		修改时也要用到
+				url地址上的是查询条件，如果要增加则应该添加Json格式数据，在apifox里用body里的Json格式传输
+				收起新增的部门名后，数据传到Service层时还得补全基础属性值比如创建时间和修改时间，都可以通过调用Dept实体类的set方法来实现，然后再插入数据
+
+83.⭐进行修改操作：	1.首先进行查询回显操作：通过id主键来查询，要在请求路径后面再加上路径参数(/{id})	使用路径参数时需要使用@PathVariable("id")	放在形参变量前面
+				形参变量和路径参数一样变成：@PathVariable Integer id		可以传多个路径参数，分割进行
+				2.使用@PutMapping("/depts")注解，因为和增加操作一样，是要从前端接受数据的，所以用对象接收，更改的id也封装再这个对象里面了，记得使用@RequestBody
+				public Result update(@RequestBody Dept dept){		//修改数据时记得再Service层补全修改时间的信息
+
+84.⭐化简请求路径：因为增删改查的接口都写公共的请求路径了，所以可以使用RequestMapping("/depts")来专门定义在类名上面，这样就可以公共使用了
+
+85.⭐日志技术：logback是实现类	slf4j是定义了一套标准的接口和抽象类			logback需要引入依赖(Springboot已经有了)		以及配置文件
+			⭐private static final Logger logger = LoggerFactory.getLogger(类名.class);		//固定写法，只要你需要记录日志就这么写		⭐记得选择的是slf4j接口
+			⭐也可以使用lonbok注解：@slf4j，然后上面的代码可以不用写
+			日志级别(低到高)：trace，debug，info，warn，error		//后面四个常用debug记录程序调试信息，info记录正常运行的日志和重要信息
+
+			⭐logback配置文件：logback.xml		该配置文件可以配置输出格式，位置，日志开关		格式都是固定的
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<!-- 控制台输出 -->
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<!--格式化输出：%d 表示日期，%thread 表示线程名，%-5level表示级别从左显示5个字符宽度，%logger显示日志记录器的名称， %msg表示日志消息，%n表示换行符 -->
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}-%msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 系统文件输出 -->
+	<appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<!-- 日志文件输出的文件名, %i表示序号 -->
+			<FileNamePattern>D:/tlias-%d{yyyy-MM-dd}-%i.log</FileNamePattern>
+			<!-- 最多保留的历史日志文件数量 -->
+			<MaxHistory>30</MaxHistory>
+			<!-- 最大文件大小，超过这个大小会触发滚动到新文件，默认为 10MB -->
+			<maxFileSize>10MB</maxFileSize>
+		</rollingPolicy>
+
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<!--格式化输出：%d 表示日期，%thread 表示线程名，%-5level表示级别从左显示5个字符宽度，%msg表示日志消息，%n表示换行符 -->
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}-%msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 日志输出级别 -->
+	<root level="ALL">		⭐ALL为开启日志开关，OFF为关闭	一般用info就行(代表的是包含这个级别以及以上级别)
+		<appender-ref ref="STDOUT" />		⭐表示：往控制台输出
+		<appender-ref ref="FILE" />			⭐表示：往文件输出
+	</root>
+</configuration>
+
+																多表关系
+
+86.三种关系：一对多(多对一)	一对一	多对多
+
+87.⭐一对多：一个部门下有多个员工：在多的一方创建外键字段连接一的一方的主键	  dept-id		但是这样的外键，会产生脏数据(部门数据可以直接删除，但是话有员工归属该部门，出现问题)
+	因为只是逻辑层面上关联了，实际上并没有与数据库建立联系			⭐可以在dept-id这个字段添加外键约束(foregin key)这样就联系起来了，但是项目一般不用物理外键约束	用逻辑外键
+	创建外键约束：[constraint] 外键约束名称    foregin  外键字段名   references   主表 (主表的主键字段名)	//这个一般是先定义完外键字段然后逗号，然后在定义外键约束，与主键约束定义是不同的！
+
+88.⭐一对一：用户与身份证关系：在任意一方添加逻辑外键，并设置唯一约束！
+
+89.⭐多对多：一个学生对应多门课程，一门课程对应多名学生：建立第三张中间表，中间表至少包含两个外键，分别关联两方主键
+
+90.多表查询：select * from emp,dept		//需要查询多张表的话用逗号分割就行	会出现笛卡尔积，两个表全部数据分别组合一次
+	解决：只需要时副表的外键字段与父表的主键字段相同时，查询的就是正常的了，但是会漏掉字段为null的数据		//select * from emp,dept where emp.dept-id = dept.id;
+	
+91.⭐多表查询：连接查询：1.内连接：相当于查询A，B交集的数据						//只能查询到交集数据，数据值为null就查询不出来	
+						隐式内连接：select 字段列表 from 表1,表2  where 连接条件		⭐表1 [as] 别名
+						⭐显式内连接：select 字段列表 from 表1 [inner] join 表2 on 连接条件 where 查询条件..
+
+					2.外连接：左外连接：查询左表的所有数据(包括交集数据)		右外连接：查询右表的所有数据(包括交集数据)
+						⭐左外连接：select 字段列表 from 表1 left [outer] join 表2 on	//左边数据表里的数据都能查询出来
+						右外连接：select 字段列表 from 表1 right [outer] join 表2 on
+
+			⭐子查询：在SQL语句中嵌套select语句，称为嵌套查询或者子查询
+			形式：SQL * from 表 where 字段 = (select 字段列表 from 表 ...)		//括号内的是子查询
+			返回值类型：	标量子查询：子查询返回结果为单个值
+						列子查询：子查询返回结果为一列
+						行子查询：子查询返回结果为一行
+						表子查询：子查询返回结果为多行多列		⭐如果返回了一张表，则记得使用外连接查询，把返回结果当做表来查询	on代表的只有连接条件，查询条件用where
+
+														分页查询
+
+92.⭐分页查询：需要前端传来页码和显示最大数据量，然后服务器端需要定义一个实体类，返回数据列表和总记录数(打包这个实体类用Result对象返回)
+			返回数据列表和总记录数需要两个mapper接口来分别实现，然后再传给其他层		
+			注意：定义完分页查询接口后有个问题，返回的部门名称在员工实体类里并没有，所以需要再次定义一个部门名称封装，但是返回的值名称与实体类名称不同，所以还得改名
+			@RequestParam：可以用属性：defaultValue设置请求体的默认值 		//不使用路径参数的情况
+	⭐分页查询基本步骤：实现分页查询需要前端返回页码和一页的最大数据量，与此同时，服务端还需要返回总共数据量和一页所展示的数据
+					1.定义服务端需要返回数据的实体类(pageResult)，封装总共数据量和一页所展示的数据，到时候用Reuslt直接打包返回
+					2.定义Mapper接口，分别实现两个功能完成需要返回的两条数据
+					3.实现Service方法，接收两条数据，以各自的数据类型接收，然后打包进实体类(pageResult)，返回给Controller层
+					4.通过Controller层在返回给前端
+
+93.⭐通过pageHelper插件(来自Mybatis)来化简：首先得引入依赖：pagehelper
+						1.Mapper层只需要进行查询全部数据操作就可以了，不在需要实现查询最大数和一页的记录数		SQL语句后面不能加分号!
+						2.在Service层用pageHelper提供的静态方法pageHelper.startPage(page,pageSize...)
+							        //1.设置分页参数(pageHelper)
+        							PageHelper.startPage(page, pageSize);		//只能对第一次查询的结果进行分页！
+        							//2.执行查询
+       			 					List<Emp> empList = empMapper.list();		//也可以在Mapper层定义时就把查询结果定义为Page<Emp>类型，就可以不需要强转
+        							//3.解析查询结果，并封装数据
+        							Page<Emp> p = (Page<Emp>) empList;	//⭐强转
+        							return new PageResult<Emp>(p.getTotal(), p.getResult());
+						3.在Controller层不变，接收到数据后正常返回
+
+													条件查询
+
+94.在分页查询的基础上，加入需要查询的条件就行，而且查询条件是由前端返回的，所以Controller层还得接收条件
+	⭐注：使用模糊查询时，用到预编译情况不能直接输入like '%#{..}%'		要使用函数concat('%',#{...} ,'%')	拼接在一起才能正常识别
+
+95.⭐仔细想想，如果前端传很多数据过来，后面书写很不方便，所以可以把前端要传过来的数据定义一个封装类
+
+96.⭐动态SQL：如果把条件查询的SQL语句写死，首先我们展示数据得必须查询才能展示，其次，必须把全部查询条件写完整才能查询出来，所以得使用动态SQL语句来解决
+	解决：Mybatis提供了<if text="条件">标签，在配置的xml文件使用，在条件SQL语句前面加上判断条件来查询！	与此同时把where也换用<where>标签！			
+
+													员工管理
+
+97.⭐一个员工对应多段工作经历，所以添加工作经历是有可能有多段的，因此需要使用动态SQL语句	
+		⭐@Options(useGeneratedKeys = true, keyProperty = "id(主键)")   //获取到生成的主键，定义在Mapper接口方法上面	
+			⭐但凡是涉及到新增多表连接的就得使用(查询表因为可以使用外连接所以可以不用)！
+
+	而Mytabis提供了一个标签<foreach>：可以遍历集合	属性：collection：集合名称		item：遍历出来的元素(对象)	separator：遍历使用的分割符	open/close：分割开始前/后拼接字段
+	        insert into emp_expr(emp_id, begin, end, company, job) values
+        <foreach collection="exprList" item="expr" separator=",">
+            ⭐(#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+        </foreach>
+
+98.⭐核心点：	1.先确定有没有添加员工经历(判断集合是否为空)
+			2.⭐添加员工经历是一对多，由于有可能有多段数据，意味着只能使用动态SQL，所以在xml配置后使用<foreach>标签来循环遍历集合并添加 注：占位符前面加 对象.名称
+			3.⭐最重要的一步：与父表建立连接：因为前端返回值并没有该员工的id(自增)，而建立连接需要主键id，所以我们得获取主键id：使用@Options注解来让主键获取自增值
+			4.⭐最后还得遍历工作经历的集合，把主键id赋值给副表中去，这样就可以通过逻辑外键建立联系！
+
+													事务管理
+
+99.事务：是一组操作的集合，不可分割的工作单位，这些操作要么同时成功，要么同时失败。
+
+100.⭐运用事务：	1.开启事务：start transaction;
+				2.要实现的业务(SQL语句)	
+				3.提交事物(成功)：commit		回滚事物(失败)：rollback
+
+101.⭐Spring事物管理：只在要开启事务操作的方法/类/接口上使用注解：@Transactional	就行		//使用场景：一次任务对数据库多次进行了增删改查
+	    ⭐#配置事务管理日志级别
+		logging:		level:			org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+102.⭐事务进阶：@Transactional	1.包含的属性：rollbackFor = {异常}   用于控制出现什么类型异常就回滚		如果不加这个属性默认是运行时异常才会回滚
+							2.事务传播行为：一个事务方法被另一个事务方法调用时，这个事务方法怎么进行事务控制：propagation
+		propagation的取值：	⭐REQUIRED：(默认)需要事务，有则加入，无则创建新事务	⭐REQUIRES-NEW：需要新事物，无论有无，都创建新事物
+						SUPPORTS：支持事务，有就加入，没有就无事物运行	
+
+103.四大特性：原子性		一致性	隔离性	持久性
+
+													文件上传
+
+104.要想上传文件前端设置的表单<form action="/upload" method="post" enctype="multipart/form-data">	必须带上⭐enctype属性还得设置multipart/form-data这样！不设置就只能提交文件名
+	定义Controller方法：public Result upload(String name, Integer age, MultipartFile file)	⭐MultipartFile来接收上传文件的参数类型
+
+105.存储在本地文件夹：保存文件	⭐file.transferTo (new File("C:\\Users\\13352\\Desktop\\" + file.getOriginalFilename()));	//获取原始文件名：file.getOriginalFilename()，如果重名会覆盖！
+			⭐解决：使用UUID.randomUUID().toString()+原文件名.substring(原文件名.lastIndexOf("."))	前面的是UUID获取随机字符串，后面是拼接原文件名的后缀
+
+106.修改上传最大文件大小：在yml文件配置：⭐搜Multipart就会弹出来	file是最大文件大小	request是最大请求大小(一次可以上传多个文件大小)
+
+107.⭐云服务上传文件：bucket：是容器，要使用得先有bucket		然后配置AccessKey参考讲义	然后参考官方SDK文档编写程序
+
+108.⭐	第一步：基于阿里云官方上传文件的文档改编一下成为工具类并且用@Component注入方便使用
+		第二步：在Controller层定义Upload类来接收前端传来的数据，编写程序	注：接文件用MultipartFile		把文件变为字节数组方法为：getbytes()
+⭐注意事项：上传图片单独定义一个Controller是因为这是一个独立的功能，并且先于上传员工，所以需要单独做出来，这样你上传图片成功后，才会返回图片的url地址到前端，前端接收后，才能把整体的员工信息传给后端，在传入数据库。	
+
+109.工具类优化：因为在工具类中定义的bucket名称等成员变量信息容易变动，所以不要直接定义在工具类中，而是要在yml配置文件里设置
+			⭐方法一：要使用yml配置的信息可以使用@Value注解来注入！		写法：@Value("${aliyun.oss.成员变量名称}")
+	aliyun:	oss:
+	endpoint: oss-cn-beijing.aliyuncs.com
+    	bucketName: java-web-ai-zzh
+    	region: cn-beijing
+			⭐方法二：先将工具类的成员变量单独定义成一个实体类，再在这个实体类上定义两个注解@Data和@component目的是把实体类转为Bean对象和使用getset方法
+					在使用关键的@ConfigurationProperties(prefix = "aliyun.oss")	明确封装对象
+
+//做完班级的增删改查功能的心得:	⭐1.用到集合返回的除了最开始的查询全部信息展示外其他都是返回对象，因为只有展示全部信息需要全部对象，其他的增删改查都是返回一个对象展示
+						⭐2.注意where条件的使用，尤其是删除和修改都必须要条件！不加就会动整张表
+						⭐3.SQL语句的使用，只有占位符里的变量才使用驼峰命名，不要乱改SQL语句
+						⭐4.新增信息时，除了Id会自增可以不用添加，其他条件都得写在SQL语句中，例：创建时间和修改时间虽然不会由前端传过来，SQL还是得写不然不会加上
+						⭐4.如果要更改信息也要记得在Service层使用set方法修改时间，新增信息更是创建时间和修改时间都得写
+						⭐5.在连接其他表时，一定记得改变量名，不然实体类识别不到这个变量
+						⭐6.涉及到操作两个Mapper接口就得用事务！
+
+															员工管理
+
+110.多选删除功能：⭐实现一次选中多个就行操作，就得接收前端传来多个主键id值，所以我们可以用一个数组来装或者集合来装！		//一般是集合用的多
+			⭐因为有多个id所以涉及到动态SQL，遍历id的值	item是元素/对象的名称由自己定义		⭐而遍历的值前面要加上元素/对象名称.值的名称#{item.id}			多选用in语句
+
+111.	涉及到多表的修改，首先查询回显这一步得查询两张表，所以两个Mapper接口都得定义查询方法，另一张表的结果可以用set方法传入	这个方法简单但是对于开发效率慢！
+	⭐解决：用外连接来完成查询回显全部信息，自己手动把副表的多条数据封装到集合中	手动封装应该使用ResultMap类型返回，然后继续在xml文件里手动定义
+	⭐<resultMap id="empResultMap" type="com.itheima.pojo.Emp">
+			<id property="id" column="id"/>								⭐property是实体类的属性名		column是SQL语句的字段名
+        		<result property="username" column="username"/>....
+				....
+		<collection property="exprList" ofType="com.itheima.pojo.EmpExpr">		⭐这是多条数据要封装的集合
+            		<id column="ee_id" property="id"/>
+            		<result property="empId" column="ee_emp_id"/>					⭐如果是关于查询操作的话最好是一步做完，不要分两个接口去做
+				.....
+		</collection>
+    	</resultMap>			
+
+112.⭐修改数据涉及多个表的修改，就是先删在加(副表先删，删完后再加)					涉及多个表记得加事务
+		⭐先传入id把之前的数据删除，然后判断要修改的数据是否为空，判断完成后为这个数据插入外键，然后再调用新增方法
+
+113.⭐修改数据的优化：提高更新数据SQL语句的复用性，所以使用动态SQL	(不然以后只更新名字之类，其他值会为null，或者以后更新密码用户名可以复用这个语句)
+		        <set>
+            		<if test="username != null">username = #{username},</if>	.....	</set>
+
+114.⭐异常处理：使用全局异常处理器：定义一个新的全局异常处理类  在类上定义注解：@RestControllerAdvice		方法上定义注解：@ExceptionHandler(Exception.class)		返回Result格式
+
+
+															信息统计
+
+
+115.⭐制作二维表需要行和列的数据，所以要返回一个对象，对象有两个集合一个是行的信息，一个是列的信息
+
+116.SQL语句中：⭐case函数：表达式：case when 字段=value1 then result1 when 字段=value2 then result2.....else result end,	
+			用来判断如果符合这个则给出这个结果....else表示除此之外情况，end结尾
+			⭐if函数：表达式：if(字段=value 'result1' , 'result2' )
+
+117.查询的是员工职位和人数，只有两个值，可以为了省事不创建对象，用List<Map<String,Object>>来获取查询到的数据	而一个map集合里装的是"pos":"讲师" , "num":1 两个键值对	
+
+118.⭐根据制作的图形需要的参数来决定Mapper接口返回的参数，大部分是二维图，所以大部分都可以使用List<Map<String,Object>>这种样式就可以完成
+
+
+															登录接口
+
+119.实现登录请求处理功能：本质上是接收前端传来的信息去数据库查询是否存在。		
+	⭐注意：返回给前端数据时(在Controller层)要判断返回的数据是否为空	在Service层也要判断，如果存在组装数据(加令牌)，不存在就返回null
+
+120.登录校验：不使用登录校验，可以直接输入域名进入。		校验员工是否登录
+			⭐实现：为返回的登录信息添加令牌信息，在每次访问Controller接口时进行校验，是否有令牌信息。可以使用拦截器拦截全部Controller层接口来校验
+
+121.会话技术：	1.客户端会话跟踪技术：Cookie		2.服务端会话跟踪技术：Session		3.令牌技术
+
+122.⭐客户端会话跟踪技术：Cookie：都是使用GetMapping接口
+				首先：第一个方法要接收  Http的响应对象，然后设置响应Cookie： response.addCookie(new Cookie("name","value"));
+				然后：第二个方法要接收 Http的请求对象，获取全部Cookie：  Cookie[ ] cookies = request.getCookies();		然后遍历整个数组判断是否包含这个Cookie的name
+				缺点：移动端App无法使用，不安全，不能跨域
+123.⭐服务端会话跟踪技术：Session：都是使用GetMapping接口
+				首先：两个方法都是接收Http的Session对象		设置Session：session.setAttribute("name", "value");
+				然后：第二个方法  获取特点名字的Session：		Object loginUser = session.getAttribute("name");	
+				最后：把获取特点名字的Session返回给前端	
+				缺点：集群环境下无法使用，Cookie的缺点
+
+124.⭐JWT令牌技术：组成：	1.第一部分：Header(头)：记录令牌类型，签名算法等(经过Base64编码编程为字符)			
+						2.第二部分：Payload(有效载荷)：携带一些自定义信息，默认信息(经过Base64编码编程为字符)	
+						3.第三部分：Signature(签名)：防止Token被篡改，确保安全性，将header，payload融入，并加入指定密钥，通过指定签名算法计算而来
+
+				使用：	1.引入jjwt依赖	2.调用官方提供的工具类：jwts来生成/解析令牌		将官方的提供方法改编自己的工具类
+
+						3.生成JWT令牌：
+							String jwt = Jwts.builder().signWith(SignatureAlgorithm.HS256, "aXRoZWltYQ==")    //指定加密算法和密钥  	'aXRoZWltYQ=='是itheima通过Base64编码来的
+               		 					.addClaims(claims)      //添加自定义信息	claims是map集合，需要先往map集合添加消息
+                						.setExpiration(new Date(System.currentTimeMillis() + 3600 * 1000))        //设置过期时间
+                						.compact();	//生成JWT
+
+						4.解析JWT令牌：
+							Claims claims = Jwts.parser( ).setSigningKey("aXRoZWltYQ==")//指定密钥必须与生成JWT的密钥一致
+                						.parseClaimsJws(token)  //解析JWT token是令牌
+                						.getBody(); //获取自定义的信息  可以使用get方法获取单独的信息
+				
+125.过滤器(Filter)：是Javaweb的三大组件之一			作用：可以把对资源的请求拦截下来，从而实现特殊功能		(一般用于：登录校验，统一编码处理，敏感字符处理)
+
+126.⭐使用Filter：	1.定义Filter：定义一个类，实现Filter接口，并实现所有方法	(1.init：初始化启动(一次)	2.doFilter：拦截	 	3.destroy：销毁，关闭(一次))
+				2.配置Filter：Filter类上加@WebFilter注解，使用urlPatterns属性配置拦截路径(/* : 代表全部请求)。	引导类(启动类)上加@ServletComponentScan 开启Servlet组件支持
+				3.doFilter拦截到请求后要进行放行操作：filterChain.doFilter(servletRequest, servletResponse);	使用这个方法接收到的参数是Http的请求和响应对象，要使用得强转	
+				4.实现拦截放行的具体操作：1.获取请求路径									//先强转Http类型的Request对象，通过getRequestURI方法获取请求路径
+									2.判断请求路径是否为登录路径(包含登录路径login)			//进行条件判断(if)是否包含，包含就放行
+									3.获取请求头中的token							//调用getHeader("名称")	获取请求头的token
+									4.判断token是否为存在，如果不存在，返回错误结果(401)	//条件判断token是否为空如果为空调用response.setStatus(401)方法返回状态码
+									5.如果存在，校验令牌，如果校验失败，返回错误结果(401)	//调用Jwt工具类的解析方法，使用try/catch包围，如果报错则返回401，成功放行
+									6.如果校验成功，放行								//filterChain.doFilter(servletRequest, servletResponse);
+				5.Filter执行流程：执行放行操作后资源还会回到Filter，回到Filter后会执行放行后的逻辑
+				6.Filter拦截路径：1.具体路径(/login)	2.目录拦截(/login/*)	3.拦截所有(/*)
+				7.过滤器链：配置了多个Filter。一般是按过滤器类名排序
+
+127.	⭐使用Interceptor：	1.定义拦截器：定义一个类，实现HandlerInterceptor接口，并实现所有方法 		由于这个是Spring提供的，所以得使用@Component注解	
+						(1.preHandle：目标方法执行前执行由返回布尔值决定是否放行	2.postHandle：目标方法执行后执行	3.afterHandle：视图渲染完毕后执行，最后执行)
+					2.注册拦截器：定义另一个类，实现WebMvcConfigurer接口。类名上使用@Configuration标注这个类为配置类
+						然后注入定义的拦截器，在重写addInterceptors方法	
+						主要用途就是确定拦截路径	：	registry.addInterceptor(tokenInterceptor).addPathPatterns("/**");
+					3..实现拦截放行的具体操作：和Filter一模一样，只有放行和阻止不同，放行是直接返回true，阻止是返回falst					
+					4.拦截路径：registry.addInterceptor(tokenInterceptor).addPathPatterns("/**").excludePathPatterns("/login")	     excludePathPatterns表示排除拦截这个路径
+						/**是拦截全部路径。	/*是拦截一级路线，下一级的路径无法拦截。	
+					
+															AOP(基于动态代理)
+
+128.AOP：就是面向切面编程，或者是面向方面编程，可以理解为面向特点方法编程		场景：计算各种方法的运行耗时等		优势：减少重复代码，无侵入，提高效率，维护方便
+
+129.使用AOP：	1.要使用SpringAOP先引入这个依赖	然后定义一个AOP类，⭐定义这个类得加两个注解@Component和@Aspect表示这个类为AOP类
+			2.如果要计算方法耗时就在AOP类定义一个计算方法，方法上加上@Around注解(execution( ))表示计算的方法范围		这个方法要接收参数对象：ProceedingJoinPoint pjp
+			3.在执行计算开始时间和结束时间中要执行原始方法：Object result = pjp.proceed();
+
+130.⭐AOP核心概念:	连接点：JoinPoint，可以被AOP控制的方法	(暗含方法执行时的相关信息)
+				通知：Advice，指那些重复的逻辑，也就是共性功能	(最终体现为一个方法)	也就是在AOP类下定义的(计算耗时)方法
+				切入点：PointCut，匹配连接点的条件，通知仅会在切入点方法执行时被应用		(切入点表达式：要执行哪些方法的范围)		切入点是连接点的子集
+				切面：Aspect，描述通知与切入点的对应关系		(通知 + 切入点)				
+				目标对象：Target，通知所有应用对象
+
+131.⭐通知类型：通知类型分为以下常见的五类： 
+						1. @Around ： 环绕通知， 此注解标注的通知方法在目标方法前、后都被执行 
+						2. @Before ： 前置通知， 此注解标注的通知方法在目标方法前被执行 
+						3. @After ： 后置通知， 此注解标注的通知方法在目标方法后被执行， 无论是否有异常都会执行 
+						4. @AfterReturning ： 返回后通知， 此注解标注的通知方法在目标方法后被执行， 有异常不会执行 
+						5. @AfterThrowing ： 异常后通知， 此注解标注的通知方法发生异常后执行
+	⭐注：只有@Around通知需要自己调用pjp.proceed()方法执行原始方法，其他不需要
+
+132.如果要将公共的切入点表达式抽取出来可以使用：⭐@PointCut		使用：将这个注解单独定义在一个空方法上，要引用就引用这个：方法名()
+	
+133.通知顺序：	⭐目标方法前的通知方法，字母排名靠前的先执行	目标方法后的通知方法，字母排名靠后的先执行	
+			⭐或者在切面类上标注：@Order(数字)	
+
+134.切入点表达式：⭐常见形式： @Before("execution(public void com.itheima.service.impl.delete(java.lang.Integer))")	execution()：根据方法的签名来匹配
+							execution(访问修饰符 ? 返回值 包名.类名. ? 方法名(方法参数) throw 异常 ?)		?代表前面的可以省略		包名.类名不建议省略
+					特殊通配符：*： 单个独立的任意符号 ，可以通配任意返回值、包名、类名、方法名、 任意类型的一个参数 ，也可以通配包 、类、方法名的一部分
+							   .. ：多个连续的任意符号 ，可以通配任意层级的包 ，或任 意类型、任意个数的参数
+					逻辑运算符：||  &&来连接另一条切入点表达式	
+
+						 @Before("@annotation( com.itheima.注解包名.注解名 )")		⭐@annotation()：根据注解匹配
+					首先需要自己定义一个注解(记得加上两个元注解)		然后在需要的目标方法上标注这个注解就可以了
+
+135.连接点：⭐JoinPoint：对于其他四种通知，如果要获取信息就可以接收JoinPoint对象	JoinPoint是ProceedingJoinPoint的父类型	   ⭐要先用JoinPoint.getTarget()获取目标对象才能获取之后信息
+
+136.⭐通过AOP完成日志记录操作：可以通过对Controller层的动态代理来获取所有方法的信息，获取信息后先封装信息到实体类对象中在调用存储日志信息的Mapper接口存储
+				首先：定义一个AOP通知类，然后定义切入点表达式在Controller层范围内
+				然后：定义通知类型，并且通知方法要接入JoinPoint(ProceedingJoinPoint)对象
+				然后：通过JoinPoint对象获取目标对象/目标方法/目标方法参数.....
+				然后：将获取的目标信息封装到实体类中，返回给Mapper接口
+				最后：要获取操作人的id，可以使用自定义的ThreadLocal工具类，因为JWT令牌内包含了id值，并且保存在了服务端。
+					所以可以在拦截器/过滤器时获取id值，但要记得在获取完后放行时删除，过滤器可以在放行后直接删除，拦截器可以在afterCompletion方法里删除	
+
+137.⭐ThreadLocal：线程的局部变量，在需要数据共享时可以使用。		包含三种方法get，set，remove		可以单独定义一个工具类来使用
+
+
+														SpringBoot原理
+
+
+138.配置优先级：properties(高)，yml，yaml(最低)。			一般都用yml配置文件
+
+139.⭐除了上面三个配置文件以外，还可以用Java系统属性和命令行参数的方式进行属性配置	
+			Java系统属性：		-Dserver.port=8080			添加虚拟机选项	(其次)		-D
+			命令行参数：		--server.port=8080			添加程序实参	(优先级最高)	--
+	可以在运行启动类的地方，打开编辑配置，选择启动类，修改选项
+	⭐但是这两个参数仅仅在idea里才生效，在架包不生效
+	⭐要生效的话可以在cmd命令行里重新声明	java [Java系统属性] <架包名称> [命令行参数]
+	⭐并且！每个人的Mysql账户密码不一样，在架包时也可以通过java系统属性和命令行参数来改变！
+
+140.⭐Bean作用域：	singleton：容器内同名称的bean只有一个实例	(默认)	bean对象在项目启动时创建，创建完后存入IOC容器
+				prototype：每次使用该bean时会创建新的实例
+				request：每个请求范围内会创建新的实例		(web环境  了解)
+				session：每个会话范围内会创建新的实例		(web环境  了解)
+				application：每个应用范围内会创建新的实例		(web环境  了解)
+	⭐如果要声明作用域就在声明Bean的注解上在声明一个注解：@Scope("作用域")
+	⭐如果声明Bean的注解上加上@Lazy注解就会延迟创建Bean对象，延迟到第一次使用的时候，在创建bean对象		(在单例情况下，如果是多例自动是第一次使用创建对象)
+
+141.⭐区别使用单例和多例的作用域：看这个bean对象是否是无状态：	如果这个bean对象不保存数据，就调用方法就是无状态  (一般Controller，Service，Dao都是无状态)		大部分都是无状态
+													如果是多线程使用这个bean对象就需要多例，因为需要各自保存不同的数据，如果是单例就会全部访问共同的数据
+
+142.⭐第三方Bean：如果想管理的对象来自第三方(不是自定义)，是无法用@Component及衍生注解声明Bean的，需要用@Bean注解才行
+		写法：在启动类中定义一个方法，这个方法上定义@Bean注解，然后这个方法的返回值就是new一个要管理的Bean对象，如果这个bean里面有其他的注入bean对象，可以在方法形参接收
+		⭐注：@Bean的bean名字是方法名！		并且实际项目也不会把第三方Bean放在启动类，而是单独放在配置类(@Configration)中集中管理
+
+143.SpringBoot的起步依赖：就是Maven的依赖传递
+
+144.⭐SpringBoot的自动配置：项目启动后，一些配置类，bean对象自动存入IOC容器，不需要我们手动声明	
+		(启动类组件扫描的是启动类所在包和自包)		⭐@ComponentScan：组件扫描器(启动类的组件扫描失效)
+		实现方案一：把第三方依赖添加到项目仓库下，然后为xml文件添加依赖，然后再启动类上单独使用组件扫描器的注解@ComponentScan(basePackages = {"原本包范围", "第三方包范围"})
+		实现方案二：使用@Import导入	1.导入普通类:@Import( {类名.class,....} )
+								2.导入配置类:@Import( {配置类名.class,....} )							配置类中用@Bean注解声明了一些第三方Bean对象
+								3.导入ImportSelector接口实现类:@Import( {实现类名.class,....} )			实现ImportSelector的方法，把要注入的全类名都写上一起注入
+					⭐(SpringBoot) 4.导入第三方依赖制作的注解:@(Enable开头)第三方制作的注解名     			第三方在这个注解里已经封装好了@Import( {实现类名.class,....} )注解
+		
+		⭐@Conditional：根据条件来完成对应的Bean对象注册到SpringBoot的IOC容器中	(一般在配置类上使用)		位置：方法，类			@Conditional是父注解有大量子注解
+			常见的子注解：	1.@ConditionalOnClass：判断环境中是否有对应字节码文件						(判断环境(不是项目里，是整个环境包括xml依赖)是否有这个类)
+						2.@ConditionalOnMissingBean：判断环境中是否没有对应bean	(类型或名称)
+						3.@ConditionalOnProperty：判断配置文件中是否有对应属性和值
+
+145.⭐自定义起步依赖： 
+	步骤：	1. 创建 aliyun-oss-spring-boot-starter模块 							（起步依赖，没有任何代码，也没有其他依赖）
+			2. 创建 aliyun-oss-spring-boot-autoconfigure模块 ，在 starter中引入该模块 	（没有其他依赖）
+			3. 在 aliyun-oss-spring-boot-autoconfigure模块中的定义自动配置功能，并定义自动配置文件META-INF/spring/xxxx.imports
+			4.自动配置功能里不会使用@Component注解的，如果涉及到注入可以使用有参构造器注入
+			5.在配置类里创建Bean对象时，这个方法包含另一个注入的情况下可以在配置类上使用@EnableConfigurationProperties(类名.class)注解来把这个bean对象放入IOC里
+			6.配置文件中定义META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports	这个文件下定义的是配置类的全类名
+
+
+														maven高级
+
+
+146.分模块设计：	方法一：按功能模块拆分，比如公共组件，商品模块，搜索模块			⭐把单独的功能拆成单独的模块(普通的java模块就行)，要使用这模块在主项目中引入这个依赖就行
+			 	方法二：按层拆分，比如公共组件，实体类，控制层，业务层，数据访问层	
+			 	方法三：按功能模块 + 层拆分
+
+147.继承：两个工程之间的关系，继承与配置信息，常见于依赖关系的继承			⭐子过程通过<parent></parent>标签来实现
+			⭐创建父工程：创建Maven模块，设置打包方式为pom		(pom打包一般用于父工程或者聚合工程，该模块不写代码，仅进行依赖管理)		<packaging>设置打包方式
+			⭐<parent>下有四个标签其他三个是普通的依赖标签，<relativePath>是父工程依赖的相对路径<relativePath>../tlias-parent/pom.xml</relativePath>	
+			<relativePath/>是自闭和，在本地仓库中寻找
+			
+			⭐版本锁定：	1.使用<dependencyManagement>标签在下面定义子过程需要使用的依赖和版本，之后子工程引入依赖就不需要引入版本
+						2.使用<properties>可以添加自定义属性<lombok.version>1.18.42		然后在引入版本标签时指需要用${自定义}把自定义标签包起来		${lombok.version}
+
+			⭐注：分模块后，要打包时，必须把其他模块安装到本地仓库(生命周期里的install)不然会找不到！
+
+148.聚合：⭐使用聚合工程可以一键安装模块/测试模块/打包模块....		聚合工程===父工程		在父工程的pom.xml文件下使用<modules>标签去聚合子工程
+
+149.私服：⭐先把项目安装到本地模块，再在生命周期中使用deploy传入私服		这个过程中还需要在本地仓库配置访问私服的账户和密码，以及url地址
+			配置：	1.设置私服的访问用户名/密码	(Maven中的settings.xml中的servers中配置)		要配置releases(正式版本)和snapshots(快照版本)两个信息
+					2.IDEA的maven工程的pom文件中配置上传url地址				在<distributionManagement>标签下配置releases(正式版本)和snapshots(快照版本)两个信息
+					3.设置私服下载的仓库组地址	(Maven中的settings.xml中的mirrors，profiles中配置)		
+
+
+															Vue工程化
+
+150.前端项目工程化:	- 模块化：将js和css等，做成一个个可复用模块
+				- 组件化：我们将UI组件，css样式，js行为封装成一个个的组件，便于管理
+				-规范化：我们提供一套标准的规范的目录接口和编码规范，所有开发人员遵循这套规范
+				- 自动化：项目的构建，测试，部署全部都是自动完成
+
+151.NodeJS相当于java的JDK，是前端Vue项目运行的环境			而npm是管理NodeJS下载组件的，相当于maven
+
+152.⭐创建Vue项目：在命令行输入：npm create Vue@版本号	(不输入就是最新版)			进入项目目录后输入：npm install 下载所需要的依赖
+
+153.启动Vue项目，在VScode打开Vue项目，然后点击NPM脚本点击dev启动
+
+154.⭐App.vue是项目的根组件，代替了之前自己写的嵌套组件(data(){...})	里面包含了三大部分	<script>(JS)		<template>(HTML)		<style>(CSS)
+
+155.⭐Vue项目展示页面是index.html	入口文件是main.js	根组件是App.vue
+
+156.ref函数：来自vue包下，需要自己导入：import { ref } from "vue";		作用：声明响应式数据
+
+157.	⭐选项式API：和之前定义vue一样，每个方法单独定义比如：data(){},methods: {}...
+	⭐组合式API：基于函数的编写方式，不需要单独定义不同方法，类似java一样的方式定义
+
+158.在导包时的规范：关于	import  ApiDemo  from "./views/ApiDemo.vue";		ApiDemo是否加{ }如果你要导的是这个包就不能加，如果是要导入这个包内的方法就加。{}代表导入多个
+
+159.⭐组合式API(项目主要)：如果要使用组合式API记得在script标签添加setup属性代表提前预处理		组合式钩子函数是onMounted
+		特点：不管是方法还是数组还是成员变量都可以用const来接收 = 后面是对应的值，成员变量是用ref来赋值	方法是用匿名内部类来创建
+
+													Element Plus
+
+160.⭐使用ElementPuls：	1.创建Vue
+					2.参照官方文档，安装ElementPlus组件库(在当前工程的目录下)：npm install element-plus[@2.4.4]  --save		(--save是指保存到package.json下)
+					3.main.js中引入Element Plus组件库		import ElementPlus from 'element-plus'	import 'element-plus/dist/index.css' 		createApp(App).use(ElementPlus)....
+
+161.Element切换中文：在main.js额外引入	import zhCn from 'element-plus/es/locale/lang/zh-cn'	和把use(ElementPlus)改为use(ElementPlus, {locale: zhCn})
+
+162.⭐Element Plus下的表单项的属性值，有时候官方给的poro只是单纯的值，比如传递性别，图片的时候是特殊的值，这时候得我们自定义属性来接收
+		使用：<template #default="scope">			使用这个前先把这列表单解开自闭合	然后就可以像普通的vue一样定义属性(标签或者插值)
+                    	
+163.⭐创建vue工程注意事项：	1.要使用什么依赖一定要提前下载好，比如axios，老是忘记下载，不然无法连接都不知道错哪
+						2.下载的依赖要记得引入
+						3.组件式API一般都用ref()形式接收数据，在JS层要使用数据基本上也要加上.value！	
+						4.注意定义的属性名要与接收名一致，不然接收不到
+						5.接收表单数据的变量，不需要定义值，双向数据绑定的才需要定义
+
+
+														Vue Router	路由
+
+
+164.⭐Vue Router：Vue官方的路由，路由是在单页应用中将路由器的url和用户看到的页面绑定起来，用户游览不同页面时，url会随之更新				路径与组件的对应关系
+
+165.⭐组成：	1.Router实例：路由实例，基于createRouter函数创建，维护应用的路由信息	/emp代表：/views/emp/index.vue			router实例是导入依赖时添加的，需要在这里面配置
+			2.<router-link>：路由链接组件，游览器会解析成<a>					<router-link to='/emp'>..(点击项)..</>		element的菜单项有个属性router可以开启路由
+			3.<router-view>：动态视图组件，用来渲染与路由路径对应的组件			在你想展示的地方使用<router-view>就可以通过router-link找到对应index.vue展示
+
+166.⭐嵌套路由：在Router实例定义路径时，在父路由再定义一个children:[...]  属性，里面写入子路由
+
+167.⭐重定向：访问父路由时，如果访问空目录可以重定向一个路径(首页)		redirect:'/...'
+
+
+
+168.⭐列表查询程序优化：定义一个请求处理的工具类 - request.js		
+				1.先创建axios实例对象(附带url地址和响应超时时长)
+				2.使用响应拦截器	request(axios实例对象).interceptors.response.use(......)		....里设置成功回调和失败回调	
+				3.成功回调return response.data
+				4.与服务端进行异步交互的逻辑，通常会封装到一个单独的api中如：dept.js	类似mapper层
+				总结：就是把原本axios请求方法查分封装，获取数据的方法和url地址封装再工具类，进行请求操作封装再api，最后再项目调用api使用
+
+169.⭐工具类的url地址优化：简写为/api(自定义)		然后再vite.config.js中配置前端请求服务器信息
+			
+170.⭐表单校验：	在JS架构为rules 属性传入约定的验证规则，并将 form-Item 的 prop 属性设置为需要验证的特殊键值即可
+				然后还需要手动校验，首先需要定义一个ref对象，没有值，然后绑定到form表单标签里(ref='定义的ref对象')
+				然后再进行提交时进行手动校验，因为自定义的ref对象绑定了表单属性，所有可以使用自定义ref.value.valid((valid)=>{...})来校验	valid是校验是否通过(boolean)
+		每次启动重置校验规则：在点击方法上定义：	if (!deptFormRef) return		deptFormRef.value.resetFields()
+
+171.⭐表单提交时间属性记得使用value-format属性，这样提交的才是yyyy-mm-dd形式
+
+172.⭐watch：侦听一个或多个响应式数据源，并在数据源变化时调用传入的回调函数				用法：导入watch函数，执行watch函数，传入要侦听的响应式数据源(ref)和回调函数(匿名内部类)
+		侦听对象全部属性：		需要在回调函数后加上,{deep : true}		watch ( ref(自定义)  (newval)=>{}, 	{deep : true} )
+		侦听对象单个属性：		在传入响应式数据时传入的应该是单独的值	watch ( ()=>ref.value.name(单个属性), (newaval)=>{}  )
+
+173.⭐往数组尾部添加元素的方法是push		删除是splice(索引,删几个的数量)
+
+174.⭐正则表达式：/....../	   1.^：表示以...开始		$：表示以....结束		[3-9]: 表示范围3-9	\d：表示数字[0-9]	{9}：量词表示出现九次	
+
+175.⭐侦听一个对象时，修改的数据是前端独有的后端传输时没有的情况下会把空指针异常，此时需要在接收数据时添加这个数据的属性
+
+176.⭐为多选框添加方法，在table标签上添加方法，方法获取的val值是勾选所有列的信息，如果通过遍历方式(forEach)获取想要的信息，会因为多次勾选而重复遍历，导致获得重复信息
+		⭐解决办法：使用map方法(.map)	里面需要使用匿名内部类重写一个方法获取需要的信息，但是需要返回值，需要一个数组接收返回值
+
+177.⭐获取路由实例的函数方法：useRouter(需要导包)		这个函数可以获取路由实例进而操作路由，完成页面跳转功能router.push('/')	通过调用push方法来选择跳转的页面
+
+178.⭐localStorage：是游览器提供的本地存储机制，存储形式为key-value形式，键和值都是⭐字符串类型	
+	可调用的方法：	1.localStorage.setItem(key,value)
+				2.localStorage.getItem(key)
+				3.localStorage.removeItem(key)
+				4.localStorage.clear()
+
+179.⭐请求拦截器和响应拦截器：1.响应拦截器是在前端接收数据时进行拦截并提前使用.data封装好数据给api调用的，是最开始提前写好在utils根据类中的
+						2.请求拦截器是接收后端数据后进行的，比如接收后端传来的令牌，这样就可以在请求时统一加上令牌给后端校验		
+						⭐要注意这个只能拦截基于request的请求，文件上传功能或者其他没有通过调用api方法的无法拦截(无法加上令牌)	但是element提供了headers属性可以单独设置
+			request.interceptors.request.use(		(config) => { //成功回调
+				const loginUser = JSON.parse(localStorage.getItem('loginUser'))
+				config.headers['token'] = loginUser.token
+
+180.⭐当用户没有登录进入页面时，后端会返回401状态码，此时需要在响应拦截器失败回调处进行拦截，进行判断
+
+181.⭐改变超链接，使超链接变成死链接：href="javascript:void(0)"
+
+182.⭐打包：由于vite.config.js只是编译时的临时配置文件，进行打包部署在nginx时不会带上这个配置文件，所有我们还得在nginx的配置文件下重新配置
+
+
+															Linux
+
+
+183.虚拟机：VMware		CentOS7：虚拟操作系统		远程操作：FinalShell
+
+184.Linux目录结构：1./：是所有的根目录		2./etc：是存放系统配置的文件		3./root：在/home下，是超级用户目录		4./usr：存放系统应用程序
+
+185.⭐Linux常用操作命令：	命令格式：command [-options] [parameter]  		// command：命令名		-options：选项(可选)		parameter：参数
+	
+	⭐命令：操作目录					pwd：显示当前所处目录
+
+	ls：作用：显示指定目录下的内容		语法：ls [-a/l] [dir]		选项：-a：显示所有文件及目录(.隐藏)	-l：除文件名称外，同时将文件类型(d表示目录,-表示文件),权限,拥有者等详细信息列出	
+									dir：查看哪的目录，不加代表当前目录
+
+	cd：作用：切换目录		语法：cd [dirName]		说明：. 表示目前所在目录	..表示当前目录的上一级目录		~表示用户home目录		- 表示上次目录
+
+	mkdir：作用：创建目录	语法：mikdir [-p] [dirName]	说明：-p：确保目录名称存在，不存在就创建一个，可以实现多层目录同时创建
+
+	rm ：作用：删除目录(或文件)	语法： rm [-r/f] name	说明：-r：将目录及目录中所有文件(目录)逐一删除(递归)		-f：无需确认直接删除
+
+	⭐命令：操作文件		
+	
+	cat：作用：显示文件所有内容		语法：cat [-n] fileName	说明：-n：由1开始输出所有行数编号			cat命令适合小文件查看
+
+	more：作用：以分页形式显示内容	语法：more fileName	说明：1.回车：向下滚动一行	2.空格：向下滚动一屏		3.b：返回上一屏		4.q或者ctlr+c退出more
+
+	head：作用：查看文件开头内容		语法：head [-n] fileName	说明：-n：输出文件开头的n行内容
+
+	tail：作用：查看文件尾部内容		语法：tail [-n/f] fileName	说明：-n：输出文件末尾n行内容	-f：动态读取文件尾部内容并显示，用于日志文件输出
+	
+	echo：输出到控制台		>>：表示重定向输出，后面可以根文件代表输出到文件里
+
+	⭐命令：拷贝移动
+
+	cp：作用：复制文件或目录		语法：cp [-r] source dest		说明：-r：如果复制的是目录，此时复制此目录下的所有文件		举例：cp hello.txt itcast/
+
+	mv：作用：为文件重命名或移动	语法：mv  source dest		说明：dest如果不存在则是重命名。存在就移动
+
+	⭐命令：打包，解包，压缩，解压
+
+	tar：	语法：tar [-z/c/x/v/f] fileName [files]	说明：.tar表示完成打包  .tar.gz表示打包并且压缩		
+		选项：-z：使用gzip压缩或者解压		-c：create代表创建新的包文件	-x：代表从包文件还原文件		-v：显示命令执行过程		-f：代表指定包名称
+	打包：	tar -cvf  hello.tar  hello		将目录下所有文件打包，打包后的文件名为hello.tar
+			tar -zcvf  hello.tar.gz  hello		将当前目录下所有文件打包并压缩，打包后的文件名为hello.tar.gz
+	解包：	tar -xvf  hello.tar				将文件解包，并将解包文件放当前目录下
+			tar -zxvf  hello.tar.gz				将文件解包并解压，然后把解压文件放当前目录下
+			tar -zxvf  hello.tar.gz  -C  /usr/local	将文件进行解包并解压，解压到指定目录中
+
+	⭐命令：文本编辑操作
+	
+	vi/vim：作用：对文本内容进行编辑	语法：vi fileName	说明：vim是vi的加强版，在编辑时可以对文本进行着色(常用)，但是要安装： yum install vim
+		⭐进入文件编辑后仅仅是命令模式不能操作，输入i/a/o进入插入模式，按Esc退出插入模式		输入:进入底行模式，Esc退出底行模式
+	命令模式指令：1.gg：定位到文本内容第一行		2.G：定位文本最后一行	3.dd：删除光标这行数据		4.ndd：删除光标所在行及后n行数据		5.u：撤销操作
+	底行模式指令：1. :wq：保存并退出	2. :q!：不保存退出	3. :set nu：显示行号		4. :set nonu：不显示行号		5. :n：定位到第n行
+
+	⭐命令：查找命令
+	
+	find：作用：指定目录下查找文件		语法：find dirName -options fileName			举例：find .  -name "*.log"
+
+	grep：作用：指定文件的指定文本内容		语法：grep [-inAB] word fileName
+	选项：-i：检索的关键字忽略大小写	-n：显示关键字行号		-A：输出关键字所在行以及之后的几行记录(An)		-B：输出关键字所在行以及之前的几行记录(-Bn)
+
+
+186.Linux安装：1.二进制安装：只要解压，修改配置就行		2.rpm安装：以及安装redhat规范打包，使用rpm命令安装，不能解决依赖问题		3.yum安装：在线安装方式，本质还是rpm，解决依赖
+			4.源码编译安装：以源码工程形式发布，需要自己编译打包
+
+187.JDK安装：⭐步骤：	1.使用finalShell上传工具把jdk安装包上传到Linux							(二级制)
+					2.解压安装包使用tar命令	-C /usr/local	(软件都安装在这个目录下)
+					3.配置环境变量：使用vim命令修改/etc/profile文件，在文件末尾加入如下配置
+						export JAVA_HOME=/usr/local/jdk-21.0.1
+						export PATH=$JAVA_HOME/bin:$PATH
+					4.重写加载profile文件，使配置生效，命名为：	source/etc/profile
+					5.检查安装是否成功，命令为 java -version
+
+188.MYSQL安装：⭐步骤：	1.准备工作：卸载Linux自带的MySql(或者mariadb)
+							rpm -qa | grep mariadb
+							rpm -e --nodeps mariadb-libs-5.5.60-1.el7_5.x86_64
+						2.下载并上传安装包
+						3.解压安装包，然后移动到/usr/local下，改名mysql	(tar -xvf mysql-8.0.30-linux-glibc2.12-x86_64.tar.xz)
+						4.配置环境变量(编辑/etc/profile)
+						5.注册MySql为系统服务
+							cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysql
+							chkconfig --add mysql
+						6.初始化数据库		groupadd mysql		useradd -r -g mysql -s /bin/false mysql		
+							mysql --initialize --user=mysql --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data
+						7.启动服务登录mysql		systemctl start mysql			mysql -uroot -p1234
+						8.配置mysql的root用户和密码
+							ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '1234';
+							CREATE USER 'root'@'%' IDENTIFIED BY '1234';
+							GRANT ALL PRIVILEGES ON *.* TO 'root'@'%';
+							FLUSH PRIVILEGES;
+							
+189.⭐防火墙操作：	开放指定端口	firewall-cmd --zone=public --add-port=8080/tcp --permanent
+				关闭指定端口	firewall-cmd --zone=public --remove-port=8080/tcp --permanent
+				立即生效(重新加载)	firewall-cmd --reload
+				查看开放端口	firewall-cmd --zone=public --list-ports
+
+190.Nginx安装：⭐步骤：	1.安装Nginx需要的依赖：yum install -y pcre pcre-devel zlib zlib-devel openssl openssl-devel
+					2.上传nginx文件
+					3.解压到当前目录
+					4.进入解压目录后：./configure --prefix=/usr/local/nginx
+					5.执行编译指令：make
+					6.执行安装指令安装到/usr/local/nginx					make install
+					7.进入nginx目录启动服务：cd /usr/local/nginx/			sbin/nginx
+
+191.⭐部署项目：
+	前端：	1.前端打包的资源放在nginx的html文件下
+			2.配置nginx的配置文件，在conf/nginx.conf中配置反向代理服务器以及重写规则
+			3.在nginx安装目录中，执行sbin目录下的nginx命令启动nginx服务：/sbin/nginx		或者：sbin/nginx -s reload				停止：sbin/nginx -s quit
+
+	后端：	1.先更改一下链接到服务器数据库，然后再进行打包操作
+			2.在Linux服务器/usr/local上创建一个目录tlias-app，将jar包上传到服务器 
+			3.执行命令运行jar包：java -jar 包名.jar
+			4.可以运行：nohup java -jar 包名.jar &> tlias.log &	这样关闭窗口也不会关闭程序			查看进程： ps -ef | grep 进程名
+			5.杀死进程：kill -9 进程id
+
+
+													Docker
+
+192.使用Docker安装应用时，Docker会自动搜索并下载应用镜像，镜像不仅包含应用本身，还包含运行所需环境，配置，系统函数库。Docker在运行镜像时会创建一个隔离环境叫容器
+
+193.⭐docker命令：	docker run ：创建并运行一个容器   -d：让容器在后台运行										docker run -d \
+				--name mysql ：给容器创建名称，必须唯一													--name mysql 
+				-p 3307:3306  ：设置端口映射		前面是要设置的端口，后面的是容器内的端口(mysql默认3306)			-p 3307:3306 \
+				-e KEY=VALUE ：设置环境变量															-e TZ=Asia/Shanghai \
+				mysql:8	：	指定运行的镜像名字，版本													-e MYSQL_ROOT_PASSWORD=123 \
+																								mysql:8
+
+194.⭐docker镜像操作指令：	1. 查看本地所有镜像：docker images
+						2.拉取 / 下载镜像：docker pull 镜像名 [:版本标签]
+						3.删除本地镜像：docker rmi 镜像ID/镜像名:标签
+						4.构建自定义镜像：docker build -t 镜像名:标签 Dockerfile所在目录			-t：给镜像打标签（名字 + 版本）
+						5.镜像导出：docker save -o 文件名.tar 镜像名:标签						镜像导入：docker load -i 文件名.tar
+
+195.⭐docker容器操作指令：	1.查看正在运行的容器：docker ps
+						2.直接创建并启动：docker run [选项] 镜像名:标签 [命令]	选项：-d	--name	-p	-e	-v：-v 映射文件夹名称:容器内被映射的文件路径 	-network
+						3.容器启动控制：启动：docker start 容器ID/容器名	停止：docker stop 容器ID/容器名		重启：docker restart 容器ID/容器名
+						4.删除容器：docker rm 容器ID/容器名			-r：强制删除
+						5.查看容器日志：docker logs 容器ID/容器名			实时：docker logs -f 容器ID
+						6.进入正在运行的容器：docker exec -it 容器ID/容器名 /bin/bash		exit：退出容器
+						7.查看容器详细信息：docker inspect 容器名
+						
+196.⭐数据卷：是一个虚拟目录，是容器内目录与宿主机目录的桥梁			数据双向绑定
+		指令：	1.docker volume create				创建数据卷
+				2.docker volume ls					查看所有数据卷
+				3.docker volume rm					删除指定数据卷
+				4.docker volume inspect 数据卷名		查看某个数据卷的详情
+				5.docker volume prune				清除所有未使用的数据卷
+
+197.⭐自定义镜像：镜像就是包含了应用程序，程序运行的系统函数库，运行配置等文件打包			(每一步都要打包：1.准备一个Linux，2安装JDK，3.拷贝jar包，4.编写运行脚本运行jar包)
+
+198.⭐Dockerfile：是一个文本文件，其中包含一个个指令，用指令来说明要执行什么操作来构建镜像
+		指令：	1.FROM				指定基础镜像							FROM centos:7
+				2.ENV				设置环境变量，可在后面指令使用				ENV key=value
+				3.COPY				拷贝本地文件到镜像的指定目录				COPY ./xx.jar /tmp/xx		(COPY ./xxx.tar.gz /temp)
+				4.RUN				执行Linux的shell命令，一般是安装过程的命令	RUN yum install gcc			(RUN tar -zxvf /temp/xx.tar.gz)
+				5.EXPOSE				指定容器运行时监听的端口，是给镜像使用者看的	EXPOSE 8080
+				6.ENTRYPOINT			镜像中应用的启动命令，容器运行时调用		ENTRYPOINT java -jar xx.jar
+		
+		Dockerfile示例：
+			
+			FROM centos:7							# 使用 CentOS 7 作为基础镜像
+			
+			COPY jdk21.tar.gz /usr/local/												# 添加 JDK 到镜像中
+			RUN tar -xzf /usr/local/jdk21.tar.gz -C /usr/local/ &&  rm /usr/local/jdk21.tar.gz		# 添加 JDK 到镜像中
+			
+			ENV JAVA_HOME=/usr/local/jdk-21.0.1		# 设置环境变量
+			ENV PATH=$JAVA_HOME/bin:$PATH			# 设置环境变量
+			
+			RUN mkdir -p /app						# 创建应用目录
+			WORKDIR /app							# 创建应用目录
+			
+			COPY app.jar app.jar						# 复制应用 JAR 文件到容器
+			
+			EXPOSE 8080							# 暴露端口
+			
+			ENTRYPOINT ["java","-jar","/app/app.jar"]		# 运行命令	
+
+		编写好Dockerfile文件后：docker build -t 镜像名:版本 df文件存放目录
+
+199.⭐docker网络配置：默认情况下，所有容器都是以bridge方式连接到Docker的一个虚拟网桥上
+		自定义网络：这样情况下比如后端程序要连接mysql原本要连接的是docker自动分配的ip，每次启动可能会分配不同的，这时候使用自定义网卡可以解决
+			1.docker network create					创建一个网络
+			2.docker network ls						查看所有网络
+			3.docker network rm						删除指定网络
+			4.docker network prune					清除未使用的网络
+			5.docker network connect	[网卡名] [容器名]		使指定容器连接加入某网络
+			6.docker network disconnect				使指定容器连接离开某网络
+			7.docker network inspect					查看网络详细信息
+
+200.⭐DockerCompose：docker中搭建容器是有顺序的先是数据库然后是后端程序，最后是前端程序，但是这样繁琐，可以使用DockerCompose
+		定义：通过一个单独的docker-compose.yml文件来定义一组相关联的应用容器，帮助我们实现多个相互关联的Docker容器的快速部署		(创建一个文件夹把要配置的容器全部放入)
+		示例：services:												docker run
+  				nginx-tlias:										服务的标识
+    					image: "nginx:1.20.2"								镜像名
+    					container_name: nginx-tlias						容器名
+   	 			ports:											-p
+      					- "80:80"
+    				volumes:											-v
+      					- "/usr/local/app/html:/usr/share/nginx/html"
+      					- "/usr/local/app/conf/nginx.conf:/etc/nginx/nginx.conf"
+    				networks:											--network
+      					- itheima
+			networks:
+  				itheima:
+    					name: itheima
+
+		指令：docker compose [OPTIONS] [COMMAND]			depends_on:代表依赖于哪个，也就是在哪个后创建
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    ports:
+      - "3307:3306"
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: 123
+    volumes:
+      - "/usr/local/app/mysql/conf:/etc/mysql/conf.d"
+      - "/usr/local/app/mysql/data:/var/lib/mysql"
+      - "/usr/local/app/mysql/init:/docker-entrypoint-initdb.d"
+    networks:
+      - tlias-net
+  tlias:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: tlias-server
+    ports:
+      - "8080:8080"
+    networks:
+      - tlias-net
+    depends_on:
+      - mysql
+  nginx:
+    image: nginx:1.20.2
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - "/usr/local/app/nginx/conf/nginx.conf:/etc/nginx/nginx.conf"
+      - "/usr/local/app/nginx/html:/usr/share/nginx/html"
+    depends_on:
+      - tlias
+    networks:
+      - tlias-net
+networks:
+  tlias-net:
+    name: itheima
+
+		指令：docker compose [OPTIONS] [COMMAND]
+			COMMAND：	up创建并启动所有service容器
+						down停止并移除所有容器、网络
+						ps列出所有启动的容器
+						logs查看指定容器的日志
+						stop停止容器
+						start启动容器
+						restart重启容器
+						top查看运行的进程
+						exec在指定的运行中容器中执行命令
+
+
+
+
+201.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
